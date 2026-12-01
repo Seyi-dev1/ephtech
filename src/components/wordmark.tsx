@@ -1,6 +1,8 @@
 import Image from "next/image";
-import logoColor from "@/assets/images/ephtech-logo-color.png";
-import logoLight from "@/assets/images/ephtech-logo-light.png";
+import { cloudinaryImage } from "@/lib/cloudinary";
+
+const logoColor = cloudinaryImage("ephtech/assets/images/ephtech-logo-color", "png");
+const logoLight = cloudinaryImage("ephtech/assets/images/ephtech-logo-light", "png");
 
 type Props = {
   light?: boolean;

@@ -1,31 +1,31 @@
-import type { StaticImageData } from "next/image";
-import { cloudinaryVideo } from "@/lib/cloudinary";
-import boardProduct from "@/assets/images/board-product.jpg";
-import panelInstall from "@/assets/images/panel-install.jpg";
-import projectCivic from "@/assets/images/project-civic.jpg";
-import projectCommercial from "@/assets/images/project-commercial.jpg";
-import projectResidence from "@/assets/images/project-residence.jpg";
-import serviceDesignPlan from "@/assets/images/service-design-plan.jpg";
-import serviceImport from "@/assets/images/service-import.jpg";
-import serviceImportCranes from "@/assets/images/service-import-cranes.jpg";
-import serviceImportPort from "@/assets/images/service-import-port.jpg";
-import serviceImportShip from "@/assets/images/service-import-ship.jpg";
-import serviceLandscaping from "@/assets/images/service-landscaping.jpg";
-import serviceRoad from "@/assets/images/service-road.jpg";
-import serviceRoadFinish from "@/assets/images/service-road-finish.jpg";
-import serviceRoadMachinery from "@/assets/images/service-road-machinery.jpg";
-import serviceRoadPaving from "@/assets/images/service-road-paving.jpg";
-import teamSite from "@/assets/images/team-site.jpg";
-import workBuild from "@/assets/images/work-build.jpg";
-import workCeiling from "@/assets/images/work-ceiling.jpg";
-import workCeilingDetail from "@/assets/images/work-ceiling-detail.jpg";
-import workDetail from "@/assets/images/work-detail.jpg";
-import workInterior from "@/assets/images/work-interior.jpg";
-import workRealEstate from "@/assets/images/work-real-estate.jpg";
-import workStairs from "@/assets/images/work-stairs.jpg";
+import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
+
+const boardProduct = cloudinaryImage("ephtech/assets/images/board-product");
+const panelInstall = cloudinaryImage("ephtech/assets/images/panel-install");
+const projectCivic = cloudinaryImage("ephtech/assets/images/project-civic");
+const projectCommercial = cloudinaryImage("ephtech/assets/images/project-commercial");
+const projectResidence = cloudinaryImage("ephtech/assets/images/project-residence");
+const serviceDesignPlan = cloudinaryImage("ephtech/assets/images/service-design-plan");
+const serviceImport = cloudinaryImage("ephtech/assets/images/service-import");
+const serviceImportCranes = cloudinaryImage("ephtech/assets/images/service-import-cranes");
+const serviceImportPort = cloudinaryImage("ephtech/assets/images/service-import-port");
+const serviceImportShip = cloudinaryImage("ephtech/assets/images/service-import-ship");
+const serviceLandscaping = cloudinaryImage("ephtech/assets/images/service-landscaping");
+const serviceRoad = cloudinaryImage("ephtech/assets/images/service-road");
+const serviceRoadFinish = cloudinaryImage("ephtech/assets/images/service-road-finish");
+const serviceRoadMachinery = cloudinaryImage("ephtech/assets/images/service-road-machinery");
+const serviceRoadPaving = cloudinaryImage("ephtech/assets/images/service-road-paving");
+const teamSite = cloudinaryImage("ephtech/assets/images/team-site");
+const workBuild = cloudinaryImage("ephtech/assets/images/work-build");
+const workCeiling = cloudinaryImage("ephtech/assets/images/work-ceiling");
+const workCeilingDetail = cloudinaryImage("ephtech/assets/images/work-ceiling-detail");
+const workDetail = cloudinaryImage("ephtech/assets/images/work-detail");
+const workInterior = cloudinaryImage("ephtech/assets/images/work-interior");
+const workRealEstate = cloudinaryImage("ephtech/assets/images/work-real-estate");
+const workStairs = cloudinaryImage("ephtech/assets/images/work-stairs");
 
 export type ServiceGalleryItem = {
-  image: string | StaticImageData;
+  image: string;
   alt: string;
   note: "Completed work" | "Illustrative image" | "Client site";
   video?: string;
@@ -37,12 +37,24 @@ export type CompanyService = {
   summary: string;
   cardSummary: string;
   description: string;
-  image: StaticImageData;
+  image: string;
   alt: string;
   imageNote: "Completed work" | "Illustrative image";
   gallery: ServiceGalleryItem[];
   capabilities: string[];
   outcomes: string[];
+  caseStudy?: {
+    title: string;
+    summary: string;
+    location: string;
+    scope: string;
+    product: string;
+    highlights: string[];
+    video: string;
+    poster: string;
+    alt: string;
+    href: string;
+  };
 };
 
 export const companyServices: CompanyService[] = [
@@ -59,122 +71,152 @@ export const companyServices: CompanyService[] = [
     imageNote: "Illustrative image",
     gallery: [
       {
-        image: "/media/design-build/01.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142891/ephtech/media/design-build/01.jpg",
         alt: "Building under construction with blockwork and a pitched roof.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/02.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142893/ephtech/media/design-build/02.jpg",
         alt: "Two-storey building under construction with scaffolding.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/03.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142895/ephtech/media/design-build/03.jpg",
         alt: "Roof structure and ceiling framing under construction.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/04.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142897/ephtech/media/design-build/04.jpg",
         alt: "Timber roof framing on a residential building.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/05.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142899/ephtech/media/design-build/05.jpg",
         alt: "Completed two-storey building with balconies.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/06.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142902/ephtech/media/design-build/06.jpg",
         alt: "Completed house with a hipped roof.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/07.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142904/ephtech/media/design-build/07.jpg",
         alt: "Ground slab and site team at work.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/08.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142906/ephtech/media/design-build/08.jpg",
         alt: "Curved staircase formwork under construction.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/09.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142909/ephtech/media/design-build/09.jpg",
         alt: "Reinforced concrete staircase under construction.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/10.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142911/ephtech/media/design-build/10.jpg",
         alt: "Groundworks and site team preparing a building footprint.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/11.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142913/ephtech/media/design-build/11.jpg",
         alt: "Foundation slab and reinforcement on site.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/12.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142915/ephtech/media/design-build/12.jpg",
         alt: "Staircase blockwork and reinforcement in progress.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/13.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142918/ephtech/media/design-build/13.jpg",
         alt: "Building frame at first-floor level.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/14.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142920/ephtech/media/design-build/14.jpg",
         alt: "Foundation blockwork and reinforcement.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/15.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142922/ephtech/media/design-build/15.jpg",
         alt: "Blockwork walls at foundation level.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/16.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142925/ephtech/media/design-build/16.jpg",
         alt: "Ground-floor slab with reinforcement laid out.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/17.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142928/ephtech/media/design-build/17.jpg",
         alt: "Blockwork walls and site progress.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-01.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142930/ephtech/media/design-build/18.jpg",
+        alt: "New house under construction with scaffolding and a completed roof.",
+        note: "Client site",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142932/ephtech/media/design-build/19.jpg",
+        alt: "Apartment block under construction with brick and stone cladding.",
+        note: "Client site",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143088/ephtech/media/selected-work/05.jpg",
+        alt: "Completed beige building with tall arched windows and a balcony.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143090/ephtech/media/selected-work/06.jpg",
+        alt: "Completed building with a blue roof and an Ephtech sign.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143096/ephtech/media/selected-work/09.jpg",
+        alt: "Completed two-storey building with columns and a paved forecourt.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143098/ephtech/media/selected-work/10.jpg",
+        alt: "Illustrative render of a blue-roof residence with a paved driveway.",
+        note: "Illustrative image",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142933/ephtech/media/design-build/video-01.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/01"),
         alt: "Site progress video.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-02.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142936/ephtech/media/design-build/video-02.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/02"),
         alt: "Construction works video.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-03.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142938/ephtech/media/design-build/video-03.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/03"),
         alt: "Site progress video.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-04.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142940/ephtech/media/design-build/video-04.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/04"),
         alt: "Construction works video.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-05.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142942/ephtech/media/design-build/video-05.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/05"),
         alt: "Site progress video.",
         note: "Client site",
       },
       {
-        image: "/media/design-build/video-06.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142944/ephtech/media/design-build/video-06.jpg",
         video: cloudinaryVideo("ephtech/videos/design-build/06"),
         alt: "Construction works video.",
         note: "Client site",
@@ -206,139 +248,312 @@ export const companyServices: CompanyService[] = [
     imageNote: "Completed work",
     gallery: [
       {
-        image: "/media/finish-interiors/01.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142955/ephtech/media/finish-interiors/01.jpg",
         alt: "Suspended ceiling with a concealed blue light cove.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/02.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142957/ephtech/media/finish-interiors/02.jpg",
         alt: "Finished living room with a panel wall and a white ceiling.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/03.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142960/ephtech/media/finish-interiors/03.jpg",
         alt: "Wall panelling and ceiling detail in a finished room.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/04.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142962/ephtech/media/finish-interiors/04.jpg",
         alt: "Completed office fit-out with a suspended ceiling and wall panels.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/05.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142964/ephtech/media/finish-interiors/05.jpg",
         alt: "Feature ceiling with concealed lighting in a finished room.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/06.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142966/ephtech/media/finish-interiors/06.jpg",
         alt: "Stepped ceiling with recessed lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/07.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142968/ephtech/media/finish-interiors/07.jpg",
         alt: "White ceiling with a concealed LED strip and chandelier.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/08.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142970/ephtech/media/finish-interiors/08.jpg",
         alt: "Lay-in suspended ceiling with pendant fittings.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/09.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142972/ephtech/media/finish-interiors/09.jpg",
         alt: "Ceiling with recessed spotlights and a decorative centre.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/10.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142974/ephtech/media/finish-interiors/10.jpg",
         alt: "Angled feature ceiling with concealed lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/11.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142976/ephtech/media/finish-interiors/11.jpg",
         alt: "Coffered ceiling with warm cove lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/12.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142978/ephtech/media/finish-interiors/12.jpg",
         alt: "High ceiling with a geometric feature and pendant lights.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/13.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142981/ephtech/media/finish-interiors/13.jpg",
         alt: "Double-height ceiling with a decorative set-out.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/14.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142984/ephtech/media/finish-interiors/14.jpg",
         alt: "Formal living room with a detailed ceiling and curtains.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/15.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142985/ephtech/media/finish-interiors/15.jpg",
         alt: "Minimal white ceiling with concealed LED lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/16.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142987/ephtech/media/finish-interiors/16.jpg",
         alt: "Curved ceiling detail with recessed lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/17.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142990/ephtech/media/finish-interiors/17.jpg",
         alt: "Cathedral ceiling with a feature cross.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/18.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142992/ephtech/media/finish-interiors/18.jpg",
         alt: "Staircase with a panelled wall and concealed lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/19.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142995/ephtech/media/finish-interiors/19.jpg",
         alt: "White ceiling with concealed linear lighting and a pendant.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/20.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142996/ephtech/media/finish-interiors/20.jpg",
         alt: "Ceiling with concealed LED lighting and a central pendant.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-01.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143007/ephtech/media/finish-interiors/25.jpg",
+        alt: "Double-height stair hall with a winding staircase and chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143006/ephtech/media/finish-interiors/24.jpg",
+        alt: "Staircase with a decorative balustrade under blue accent lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143027/ephtech/media/finish-interiors/34.jpg",
+        alt: "Gold trimmed feature column against a dark stone wall.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143040/ephtech/media/finish-interiors/41.jpg",
+        alt: "Built-in media wall with display niches and a television.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143041/ephtech/media/finish-interiors/42.jpg",
+        alt: "Arched entrance door with a stone surround and tiled steps.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143043/ephtech/media/finish-interiors/43.jpg",
+        alt: "Circular coffered ceiling medallion with concealed lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143046/ephtech/media/finish-interiors/45.jpg",
+        alt: "Ceiling with a gold star feature and a crystal chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143051/ephtech/media/finish-interiors/47.jpg",
+        alt: "Double-height reception hall with a chandelier and feature staircase.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143053/ephtech/media/finish-interiors/48.jpg",
+        alt: "Circular tiled floor medallion in a finished interior.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142999/ephtech/media/finish-interiors/21.jpg",
+        alt: "Double-height entrance hall with a staircase and chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143001/ephtech/media/finish-interiors/22.jpg",
+        alt: "Staircase with a dark balustrade and framed wall panels.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143003/ephtech/media/finish-interiors/23.jpg",
+        alt: "Dark feature wall with framed panels against marble.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143009/ephtech/media/finish-interiors/26.jpg",
+        alt: "Lobby with marble flooring and a detailed ceiling.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143011/ephtech/media/finish-interiors/27.jpg",
+        alt: "Corridor with dark doors and recessed ceiling lights.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143013/ephtech/media/finish-interiors/28.jpg",
+        alt: "Bathroom with green tiling and an ornate vanity.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143015/ephtech/media/finish-interiors/29.jpg",
+        alt: "Room with gold-trimmed wall panels and a bench.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143017/ephtech/media/finish-interiors/30.jpg",
+        alt: "Staircase with tiled steps and a textured wall.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143020/ephtech/media/finish-interiors/31.jpg",
+        alt: "Corridor with textured walls and marble flooring.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143023/ephtech/media/finish-interiors/32.jpg",
+        alt: "Room with a decorative ceiling, window and marble floor.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143025/ephtech/media/finish-interiors/33.jpg",
+        alt: "Staircase with an ornate balustrade and chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143029/ephtech/media/finish-interiors/35.jpg",
+        alt: "Wall lining detail in a finished room.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143031/ephtech/media/finish-interiors/36.jpg",
+        alt: "Doorway with wall panels and a mirror.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143033/ephtech/media/finish-interiors/37.jpg",
+        alt: "Door with an ornate surround and rug.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143035/ephtech/media/finish-interiors/38.jpg",
+        alt: "Corridor with wall panels and ceiling details.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143036/ephtech/media/finish-interiors/39.jpg",
+        alt: "Living room with curtains and a plant.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143038/ephtech/media/finish-interiors/40.jpg",
+        alt: "Ceiling with a pink heart-shaped feature and lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143045/ephtech/media/finish-interiors/44.jpg",
+        alt: "Burgundy ceiling with a circular cove and chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143049/ephtech/media/finish-interiors/46.jpg",
+        alt: "Ceiling with linear LED lighting and a chandelier.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143055/ephtech/media/finish-interiors/49.jpg",
+        alt: "Ceiling corner with decorative plaster detailing.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143057/ephtech/media/finish-interiors/50.jpg",
+        alt: "Ornate gold mirror and wall panelling in a finished room.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143058/ephtech/media/finish-interiors/video-01.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/01"),
         alt: "Interior finishing video: ceiling and wall works.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-02.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143060/ephtech/media/finish-interiors/video-02.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/02"),
         alt: "Interior finishing video: completed room detailing.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-03.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143062/ephtech/media/finish-interiors/video-03.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/03"),
         alt: "Interior finishing video: ceiling installation.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-04.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143065/ephtech/media/finish-interiors/video-04.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/04"),
         alt: "Interior finishing video: feature ceiling and lighting.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-05.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143067/ephtech/media/finish-interiors/video-05.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/05"),
         alt: "Interior finishing video: staircase and wall finish.",
         note: "Completed work",
       },
       {
-        image: "/media/finish-interiors/video-06.jpg",
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143070/ephtech/media/finish-interiors/video-06.jpg",
         video: cloudinaryVideo("ephtech/videos/finish-interiors/06"),
         alt: "Completed kitchen and ceiling video.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143072/ephtech/media/finish-interiors/video-07.jpg",
+        video: cloudinaryVideo("ephtech/videos/finish-interiors/07"),
+        alt: "Interior finishing video: staircase, feature ceiling and lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143074/ephtech/media/finish-interiors/video-08.jpg",
+        alt: "Corridor with blue accent lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143075/ephtech/media/finish-interiors/video-09.jpg",
+        video: cloudinaryVideo("ephtech/videos/finish-interiors/09"),
+        alt: "Interior finishing video: decorative ceiling and lighting.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143078/ephtech/media/finish-interiors/video-10.jpg",
+        video: cloudinaryVideo("ephtech/videos/olavic/install-04"),
+        alt: "Interior finishing video: finished ceiling and wall details.",
         note: "Completed work",
       },
     ],
@@ -354,6 +569,26 @@ export const companyServices: CompanyService[] = [
       "Dry installation with no curing downtime",
       "A clean, coordinated handover",
     ],
+    caseStudy: {
+      title: "Assumpta Catholic Cathedral, Owerri",
+      summary:
+        "A completed kitchen fit-out in Olavic for Assumpta Catholic Cathedral, in Owerri, Imo State.",
+      location: "Owerri, Imo State",
+      scope: "Kitchen walls and ceiling, cabinetry and sink area",
+      product: "Olavic dry wall and ceiling system",
+      highlights: [
+        "Olavic board for the kitchen walls and ceiling",
+        "Cabinetry built with Olavic board",
+        "Gold cabinetry, marble-look finishes and linear LED lighting",
+        "Sink area detailed as part of the scheme",
+      ],
+      video: cloudinaryVideo(
+        "ephtech/videos/case-studies/assumpta-cathedral/kitchen-walkthrough",
+      ),
+      poster: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142889/ephtech/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg",
+      alt: "Completed kitchen walkthrough with gold cabinetry and marble finishes.",
+      href: "/board#case-study",
+    },
   },
   {
     slug: "road-construction",
@@ -410,12 +645,12 @@ export const companyServices: CompanyService[] = [
     description:
       "We supply modern building materials and the system components that go with them, so nothing is missing on site. Materials can be delivered from the branch closest to the project, with technical support and installation teams available where the scope requires it.",
     image: boardProduct,
-    alt: "Stack of Ephtech boards showing the factory-finished face.",
+    alt: "Stack of Olavic boards showing the factory-finished face.",
     imageNote: "Completed work",
     gallery: [
       {
         image: boardProduct,
-        alt: "Stack of Ephtech boards showing the factory-finished face.",
+        alt: "Stack of Olavic boards showing the factory-finished face.",
         note: "Completed work",
       },
       {
@@ -435,7 +670,7 @@ export const companyServices: CompanyService[] = [
       },
     ],
     capabilities: [
-      "Ephtech Board and factory-finished panels",
+      "Olavic boards and factory-finished panels",
       "Suspended ceiling grids and channels",
       "Jointing compounds, fasteners and accessories",
       "Site delivery and material scheduling",
@@ -511,6 +746,21 @@ export const companyServices: CompanyService[] = [
         note: "Completed work",
       },
       {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143092/ephtech/media/selected-work/07.jpg",
+        alt: "Completed two-storey house with a hipped roof and balconies.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143094/ephtech/media/selected-work/08.jpg",
+        alt: "Completed bungalow with a tiled roof and patterned walls.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143100/ephtech/media/selected-work/11.jpg",
+        alt: "Completed courtyard with a patterned painted floor.",
+        note: "Completed work",
+      },
+      {
         image: projectResidence,
         alt: "Modern residential house with large glazing and landscaped surroundings.",
         note: "Illustrative image",
@@ -564,6 +814,21 @@ export const companyServices: CompanyService[] = [
       {
         image: workRealEstate,
         alt: "Completed residential exterior with a planted frontage and paved access.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143101/ephtech/media/selected-work/12.jpg",
+        alt: "Completed boundary fence with brick piers and an iron gate.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143103/ephtech/media/selected-work/13.jpg",
+        alt: "Completed tiled driveway and courtyard.",
+        note: "Completed work",
+      },
+      {
+        image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143100/ephtech/media/selected-work/11.jpg",
+        alt: "Completed courtyard with a patterned painted floor.",
         note: "Completed work",
       },
       {

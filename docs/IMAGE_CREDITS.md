@@ -42,7 +42,7 @@ The file is used as supplied and cropped/toned in CSS. It is not presented as an
 
 ## Board product photograph (owner-supplied)
 
-**Stack of Ephtech boards**
+**Stack of Olavic boards**
 
 - Source: Supplied locally (`Downloads/board-image.jpeg`).
 - File: `src/assets/images/board-product.jpg`.
@@ -231,5 +231,76 @@ These are presented as **client work / completed work**, not stock. Confirm
 ownership, project permissions and written approval before public launch.
 WhatsApp compression limits full-bleed use; request originals for hero-scale
 placements.
+
+## December 2026 batch (client-supplied)
+
+Source: `~/Downloads/` — WhatsApp images exported 2026-11-26 and 2026-11-27,
+plus one video exported 2026-12-01. 76 files were supplied; 20 were
+byte-identical duplicates (the `16.13.07` set repeats as `16.21.10`, and
+`16.20.09 (10)`/`(11)` and `(7)`/`(8)` repeat), leaving **56 unique files**
+(46 images, 10 videos). None overlap with media already in the project.
+
+Images were appended to the existing galleries, continuing the numbering:
+
+- **Design & Building** — 2 images, `public/media/design-build/18.jpg`–`19.jpg`
+  (site/building under construction).
+- **Finish & Interiors** — 29 images,
+  `public/media/finish-interiors/21.jpg`–`49.jpg` (staircases, corridors,
+  decorative ceilings, walls, doors and bathrooms). A further image,
+  `finish-interiors/50.jpg`, was cropped from
+  `WhatsApp Image 2026-11-26 at 16.13.07 (15).jpeg` in
+  `~/Desktop/possibly-missed/`; the phone status and navigation bars were
+  removed.
+- **Selected Work** — 9 images,
+  `public/media/selected-work/05.jpg`–`13.jpg` (completed exteriors, duplexes,
+  bungalow, boundary fence and painted driveway).
+
+Video posters were extracted at the first quarter of each clip (full source
+resolution) and appended in the same style:
+
+- `public/media/design-build/video-07.jpg`–`video-11.jpg`
+- `public/media/finish-interiors/video-07.jpg`–`video-10.jpg`
+
+The original `.mp4` files were not copied into the repo (posters only, by
+request).
+
+Full original-to-new mapping:
+[`docs/media-manifest-2026-12-images.csv`](media-manifest-2026-12-images.csv)
+and [`docs/media-manifest-2026-12-videos.csv`](media-manifest-2026-12-videos.csv).
+
+### Excluded from this batch (left in `~/Downloads/`)
+
+- `WhatsApp Image 2026-11-26 at 13.04.27.jpeg`,
+  `13.04.42.jpeg`, `13.05.55.jpeg`, `13.06.13.jpeg` — shoe photos, not
+  construction media.
+- `WhatsApp Image 2026-11-27 at 17.17.46.jpeg` — phone screenshot of a ceiling
+  grid with status bar and "Reset" button visible.
+
+These are client-work candidates but not usable as-is. Re-export/crop the
+screenshots or supply originals if they should be included.
+
+## Olavic — product owner walkthrough (client-supplied)
+
+- Source: `~/Downloads/WhatsApp Video 2026-11-27 at 17.17.46.mp4`
+  (5:01, 576 × 1024 portrait, audio).
+- Uploaded to Cloudinary as `ephtech/videos/ephtech-board-owner`.
+- Poster: `public/videos/ephtech-board-owner-poster.jpg` (frame from the clip).
+- Usage: lead media in the "Products & materials" section of the homepage, with
+  the owner's points summarised beside it.
+- The owner describes the board as a weatherproof, fire-retardant,
+  factory-finished alternative to POP, plasterboard and gypsum, fixed to a metal
+  frame rather than timber. These claims are presented as the owner's
+  description; fire performance should be confirmed with test data before it is
+  published as a certified specification.
+
+## Assumpta Catholic Cathedral case study (client-supplied)
+
+- Client: Assumpta Catholic Cathedral, Owerri, Imo State. Permission granted.
+- Kitchen during photo: `public/media/case-studies/assumpta-cathedral/kitchen-during.jpg`,
+  copied from `~/Desktop/cathedral2.jpeg`.
+- Walkthrough poster: `public/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg`,
+  extracted from `~/Desktop/casestudy-material.mp4`.
+- Usage: the `/board` case study and the `/services/interior-finishing` teaser.
+- These are the kitchen during and finished images from the same commission, not stock.
 
 

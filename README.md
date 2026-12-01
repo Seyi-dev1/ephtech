@@ -4,8 +4,8 @@ A company-first website for Ephtech International Ltd (RC 1216055), a
 multi-disciplinary construction, interiors, property and materials company
 operating across Lagos, Owerri and Aba.
 
-The site is no longer a single-product microsite. **Ephtech Board** is presented
-as one product within a wider company and service offer.
+The site is no longer a single-product microsite. **Olavic Dry Wall and Ceiling
+System** is presented as one product within a wider company and service offer.
 
 ## Run
 
@@ -37,7 +37,7 @@ npm run start
 /services                 Services
 /services/[slug]          Individual service pages
 /projects                 Selected work across the company
-/board                    Ephtech Board product page
+/board                    Olavic product page
 /contact                  Contact and project enquiry
 ```
 

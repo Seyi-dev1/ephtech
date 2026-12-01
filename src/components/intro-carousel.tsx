@@ -102,14 +102,14 @@ export default function IntroCarousel({
         aria-hidden="true"
       />
 
-      <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+      <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
         {activeItem.note ?? "Ephtech work"}
       </span>
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-4">
         <div className="min-w-0">
           <span
-            className="mono block text-[8px] tracking-[0.14em] uppercase text-paper/65"
+            className="mono block text-[9px] tracking-[0.14em] uppercase text-paper/65"
             aria-live="polite"
             aria-atomic="true"
           >

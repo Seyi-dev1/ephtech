@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import serviceRoad from "@/assets/images/service-road.jpg";
-import workBuild from "@/assets/images/work-build.jpg";
-import workInterior from "@/assets/images/work-interior.jpg";
-import workRealEstate from "@/assets/images/work-real-estate.jpg";
+import { cloudinaryImage } from "@/lib/cloudinary";
+
+const serviceRoad = cloudinaryImage("ephtech/assets/images/service-road");
+const workBuild = cloudinaryImage("ephtech/assets/images/work-build");
+const workInterior = cloudinaryImage("ephtech/assets/images/work-interior");
+const workRealEstate = cloudinaryImage("ephtech/assets/images/work-real-estate");
 import { selectedWork } from "@/lib/selected-work";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import PageIntro from "@/components/page-intro";
@@ -21,34 +23,49 @@ export const metadata: Metadata = {
 
 const projectIntroMedia = [
   {
-    src: "/media/selected-work/01.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143079/ephtech/media/selected-work/01.jpg",
     alt: "Completed brick duplex with a gated frontage.",
     note: "Completed work",
   },
   {
-    src: "/media/finish-interiors/04.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142962/ephtech/media/finish-interiors/04.jpg",
     alt: "Completed office interior with a suspended ceiling and wall panels.",
     note: "Completed work",
   },
   {
-    src: "/media/selected-work/03.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143084/ephtech/media/selected-work/03.jpg",
     alt: "Completed white residential building with a gated frontage.",
     note: "Completed work",
   },
   {
-    src: "/media/finish-interiors/18.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142992/ephtech/media/finish-interiors/18.jpg",
     alt: "Staircase with a panelled wall and concealed lighting.",
     note: "Completed work",
   },
   {
-    src: "/media/design-build/05.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142899/ephtech/media/design-build/05.jpg",
     alt: "Completed two storey building with balconies.",
     note: "Client site",
   },
   {
-    src: "/media/finish-interiors/17.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142990/ephtech/media/finish-interiors/17.jpg",
     alt: "Cathedral ceiling with a feature cross.",
     note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143007/ephtech/media/finish-interiors/25.jpg",
+    alt: "Double-height stair hall with a winding staircase and chandelier.",
+    note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143100/ephtech/media/selected-work/11.jpg",
+    alt: "Completed courtyard with a patterned painted floor.",
+    note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142930/ephtech/media/design-build/18.jpg",
+    alt: "New house under construction with scaffolding and a completed roof.",
+    note: "Client site",
   },
 ];
 
@@ -154,13 +171,12 @@ export default function ProjectsPage() {
                     alt={type.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    placeholder="blur"
                     className="photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                   />
-                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
                     {type.note}
                   </span>
-                  <span className="mono absolute right-3 bottom-3 bg-forest/80 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-paper/80">
+                  <span className="mono absolute right-3 bottom-3 bg-forest/80 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-paper/80">
                     {type.index}
                   </span>
                 </div>
@@ -168,7 +184,7 @@ export default function ProjectsPage() {
                 <div className="mt-4 border-t border-line pt-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+                      <p className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                         {type.service}
                       </p>
                       <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.03em]">
@@ -179,7 +195,7 @@ export default function ProjectsPage() {
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
-                  <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-muted">
+                  <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted">
                     {type.body}
                   </p>
                 </div>
@@ -192,29 +208,29 @@ export default function ProjectsPage() {
             data-reveal
           >
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+              <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                 Also part of the work
               </span>
               <Link
                 href="/services/building-materials-supply"
-                className="link-underline text-[12.5px] font-medium"
+                className="link-underline text-[13px] font-medium"
               >
                 Building materials supply
               </Link>
               <Link
                 href="/services/building-materials-importation"
-                className="link-underline text-[12.5px] font-medium"
+                className="link-underline text-[13px] font-medium"
               >
                 Importation
               </Link>
               <Link
                 href="/services/landscaping"
-                className="link-underline text-[12.5px] font-medium"
+                className="link-underline text-[13px] font-medium"
               >
                 Landscaping
               </Link>
             </div>
-            <Link href="/services" className="link-underline text-[13px] font-medium">
+            <Link href="/services" className="link-underline text-[14px] font-medium">
               All services
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -259,13 +275,13 @@ export default function ProjectsPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
             {projectSteps.map((step, index) => (
               <div key={step.title} className="border-t border-paper/15 pt-4">
-                <span className="mono text-[8.5px] tracking-[0.14em] text-amber/80">
+                <span className="mono text-[10px] tracking-[0.14em] text-amber/80">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.025em] text-paper">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-paper/55">{step.body}</p>
+                <p className="mt-2 text-[13px] leading-relaxed text-paper/55">{step.body}</p>
               </div>
             ))}
           </div>

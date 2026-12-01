@@ -1,6 +1,6 @@
 export const systemComponents = [
   {
-    name: "Ephtech Board",
+    name: "Olavic board",
     note: "Engineered ceiling and wall panels with a factory-finished face.",
   },
   {

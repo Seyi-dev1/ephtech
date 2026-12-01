@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import IntroCarousel, { type IntroCarouselItem } from "@/components/intro-carousel";
 
@@ -20,7 +20,7 @@ export default function PageIntro({
   title: ReactNode;
   lede?: string;
   note?: string;
-  image?: StaticImageData;
+  image?: string;
   imageAlt?: string;
   imageNote?: string;
   carousel?: IntroCarouselItem[];
@@ -34,7 +34,7 @@ export default function PageIntro({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
           <nav
             aria-label="Breadcrumb"
-            className="mono flex flex-wrap items-center gap-2 text-[9px] tracking-[0.16em] uppercase text-muted"
+            className="mono flex flex-wrap items-center gap-2 text-[10px] tracking-[0.16em] uppercase text-muted"
           >
             <Link href="/" className="transition-colors hover:text-forest">
               Ephtech
@@ -44,7 +44,7 @@ export default function PageIntro({
               {label}
             </span>
           </nav>
-          <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+          <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
             Lagos, Owerri and Aba
           </span>
         </div>
@@ -79,17 +79,16 @@ export default function PageIntro({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  placeholder="blur"
                   className="photo-grade object-cover"
                 />
                 {imageNote ? (
-                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
                     {imageNote}
                   </span>
                 ) : null}
               </div>
               {note ? (
-                <figcaption className="mono mt-3 text-[8.5px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+                <figcaption className="mono mt-3 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-muted">
                   {note}
                 </figcaption>
               ) : null}
@@ -102,25 +101,25 @@ export default function PageIntro({
             <aside className="lg:col-span-4 lg:pt-1" data-reveal>
               <div className="border border-line bg-paper">
                 <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5">
-                  <span className="mono text-[8.5px] tracking-[0.16em] uppercase text-muted">
+                  <span className="mono text-[10px] tracking-[0.16em] uppercase text-muted">
                     Section note
                   </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
                 </div>
                 {note ? (
-                  <p className="mono px-5 py-5 text-[9px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+                  <p className="mono px-5 py-5 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-muted">
                     {note}
                   </p>
                 ) : (
-                  <p className="px-5 py-5 text-[13px] leading-relaxed text-muted">
+                  <p className="px-5 py-5 text-[14px] leading-relaxed text-muted">
                     Ephtech International Limited
                   </p>
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-line px-5 py-3">
-                  <span className="mono text-[8px] tracking-[0.14em] uppercase text-muted">
+                  <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
                     Ephtech International
                   </span>
-                  <span className="mono text-[8px] tracking-[0.14em] uppercase text-muted">
+                  <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
                     RC 1216055
                   </span>
                 </div>

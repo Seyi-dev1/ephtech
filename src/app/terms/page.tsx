@@ -13,7 +13,7 @@ export default function TermsPage() {
       <div className="shell pt-[clamp(128px,17vh,184px)] pb-24">
         <nav
           aria-label="Breadcrumb"
-          className="mono flex flex-wrap items-center gap-2 text-[9px] tracking-[0.16em] uppercase text-muted"
+          className="mono flex flex-wrap items-center gap-2 text-[10px] tracking-[0.16em] uppercase text-muted"
         >
           <Link href="/" className="transition-colors hover:text-forest">
             Ephtech
@@ -122,10 +122,10 @@ export default function TermsPage() {
         </div>
 
         <div className="mt-14 flex flex-wrap gap-6 border-t border-line pt-6">
-          <Link href="/privacy" className="link-underline text-[13px] font-medium text-ink">
+          <Link href="/privacy" className="link-underline text-[14px] font-medium text-ink">
             Privacy policy
           </Link>
-          <Link href="/" className="link-underline text-[13px] font-medium text-ink">
+          <Link href="/" className="link-underline text-[14px] font-medium text-ink">
             Return to the homepage
           </Link>
         </div>

@@ -1,5 +1,3 @@
-import type { StaticImageData } from "next/image";
-
 import { images } from "@/lib/data";
 
 export type Application = {
@@ -8,7 +6,7 @@ export type Application = {
   category: "Ceilings" | "Walls" | "Wet areas" | "Joinery";
   title: string;
   summary: string;
-  image: StaticImageData;
+  image: string;
   alt: string;
 };
 

@@ -73,20 +73,20 @@ export default function ContactPage() {
             <div className="lg:col-span-6" data-reveal>
               <div className="bg-forest p-4 text-paper sm:p-6">
                 <div className="flex items-center justify-between border-b border-paper/12 pb-3">
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Nigeria / 03 active branches
                   </span>
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Supply route
                   </span>
                 </div>
                 <NigeriaMap />
                 <div className="mt-4 flex items-center gap-6 border-t border-paper/12 pt-3">
-                  <span className="mono flex items-center gap-2 text-[8.5px] tracking-[0.12em] uppercase text-paper/60">
+                  <span className="mono flex items-center gap-2 text-[10px] tracking-[0.12em] uppercase text-paper/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber" />
                     Active branch
                   </span>
-                  <span className="mono flex items-center gap-2 text-[8.5px] tracking-[0.12em] uppercase text-paper/60">
+                  <span className="mono flex items-center gap-2 text-[10px] tracking-[0.12em] uppercase text-paper/60">
                     <span className="w-6 border-t border-dashed border-amber/60" />
                     Supply route
                   </span>
@@ -109,16 +109,16 @@ export default function ContactPage() {
                       <h2 className="font-display text-2xl font-medium tracking-[-0.03em]">
                         {branch.city}
                       </h2>
-                      <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
+                      <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-muted">
                         {branch.address.join(", ")}
                       </p>
-                      <p className="mono mt-2 text-[8.5px] tracking-[0.12em] uppercase text-muted">
+                      <p className="mono mt-2 text-[10px] tracking-[0.12em] uppercase text-muted">
                         {branch.region} Nigeria
                       </p>
                     </div>
                     <a
                       href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                      className="mono flex items-center gap-2 border-b border-line pb-0.5 text-[8.5px] tracking-[0.12em] uppercase text-muted transition-colors hover:text-forest"
+                      className="mono flex items-center gap-2 border-b border-line pb-0.5 text-[10px] tracking-[0.12em] uppercase text-muted transition-colors hover:text-forest"
                     >
                       <Phone className="h-3 w-3" />
                       Call
@@ -178,7 +178,7 @@ export default function ContactPage() {
                 >
                   <Icon className="h-5 w-5 text-muted transition-colors group-hover:text-forest" />
                   <div>
-                    <span className="mono block text-[8.5px] tracking-[0.14em] uppercase text-muted">
+                    <span className="mono block text-[10px] tracking-[0.14em] uppercase text-muted">
                       {channel.label}
                     </span>
                     <span className="mt-2 block text-[15px] leading-snug">
@@ -192,11 +192,11 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <Link href="/services" className="link-underline text-[13px] font-medium">
+            <Link href="/services" className="link-underline text-[14px] font-medium">
               Explore our services
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
-            <p className="mono text-[8.5px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+            <p className="mono text-[10px] leading-relaxed tracking-[0.12em] uppercase text-muted">
               Nationwide delivery · Scope confirmed with your project team
             </p>
           </div>

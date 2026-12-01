@@ -2,13 +2,13 @@
 
 **Status:** first implementation pass built on 24 November 2026. Company home,
 service hub, individual service pages, About, Products and Projects are live in
-the codebase. The Ephtech Board remains at `/board` as a product page.
+the codebase. Olavic remains at `/board` as a product page.
 
 **Visual direction board:** [`pivot/visual-direction.jpg`](./pivot/visual-direction.jpg)
 
 ## 1. The shift
 
-The current site is a product microsite for Ephtech Board. The client wants a
+The current site is a product microsite for Olavic. The client wants a
 company site for **Ephtech International Limited**, with the board positioned as
 one product the company sells.
 
@@ -45,7 +45,7 @@ without framing them as a mandatory sequence:
 | Real Estate | Property development and real-estate projects |
 | Landscaping | External environments, planting and landscape works |
 
-**Ephtech Board** sits inside the Supply/Finish capability as the flagship
+**Olavic** sits inside the Supply/Finish capability as the flagship
 product. It gets its own product page, not the homepage.
 
 
@@ -57,7 +57,7 @@ product. It gets its own product page, not the homepage.
 /services                 Services
 /services/[slug]          Individual service pages
 /projects                 Selected work across the company
-/board                    Ephtech Board product page
+/board                    Olavic product page
 /contact                  Quote and contact
 ```
 
@@ -79,7 +79,7 @@ A company-level editorial page, not a product catalogue:
    can take one service or combine several.
 4. **Selected work** — three or four project dossiers with service/sector tags
    and strong imagery.
-5. **Products & materials** — a proper product shelf. Ephtech Board is featured
+5. **Products & materials** — a proper product shelf. Olavic is featured
    as one product among other systems and materials.
 6. **How we work** — design-to-handover process and one-team accountability.
 7. **Company** — story, branches, scale, sectors, people.

@@ -138,7 +138,7 @@ planting, paving, external works, completed gardens.
 
 ### Product / source material
 
-- **02** — Ephtech Board flyer: source only
+- **02** — Olavic flyer: source only
 - **13** — services flyer: source only
 - **15 / 16** — social/ceiling design collage: source/reference only
 - Video **02** — packaging

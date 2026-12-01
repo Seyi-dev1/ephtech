@@ -69,7 +69,7 @@ const aboutLayers = [
 
 const aboutProjects = [
   {
-    src: "/media/finish-interiors/04.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142962/ephtech/media/finish-interiors/04.jpg",
     alt: "Completed office interior with a suspended ceiling and wall panels.",
     title: "Office fit out",
     service: "Interior finishing",
@@ -77,7 +77,7 @@ const aboutProjects = [
     href: "/services/interior-finishing",
   },
   {
-    src: "/media/finish-interiors/02.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142957/ephtech/media/finish-interiors/02.jpg",
     alt: "Finished living room with a panel wall and a white ceiling.",
     title: "Residential interior",
     service: "Interior finishing",
@@ -85,7 +85,7 @@ const aboutProjects = [
     href: "/services/interior-finishing",
   },
   {
-    src: "/media/finish-interiors/18.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142992/ephtech/media/finish-interiors/18.jpg",
     alt: "Staircase with a panelled wall and concealed lighting.",
     title: "Staircase and joinery",
     service: "Interior finishing",
@@ -93,7 +93,7 @@ const aboutProjects = [
     href: "/services/interior-finishing",
   },
   {
-    src: "/media/selected-work/03.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143084/ephtech/media/selected-work/03.jpg",
     alt: "Completed white residential building with a gated frontage.",
     title: "Residential building",
     service: "Design and building projects",
@@ -101,7 +101,7 @@ const aboutProjects = [
     href: "/services/design-and-building-projects",
   },
   {
-    src: "/media/design-build/05.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142899/ephtech/media/design-build/05.jpg",
     alt: "Completed two storey building with balconies.",
     title: "Building delivery",
     service: "Design and building projects",
@@ -109,12 +109,28 @@ const aboutProjects = [
     href: "/services/design-and-building-projects",
   },
   {
-    src: "/media/selected-work/01.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143079/ephtech/media/selected-work/01.jpg",
     alt: "Completed brick duplex with a gated frontage.",
     title: "Property development",
     service: "Real estate",
     note: "Completed work",
     href: "/services/real-estate",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143092/ephtech/media/selected-work/07.jpg",
+    alt: "Completed two-storey house with a hipped roof and balconies.",
+    title: "Completed residence",
+    service: "Real estate",
+    note: "Completed work",
+    href: "/services/real-estate",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143007/ephtech/media/finish-interiors/25.jpg",
+    alt: "Double-height stair hall with a winding staircase and chandelier.",
+    title: "Stair hall and ceiling",
+    service: "Interior finishing",
+    note: "Completed work",
+    href: "/services/interior-finishing",
   },
 ];
 
@@ -136,18 +152,18 @@ export default function AboutPage() {
             <dl className="mt-4 grid grid-cols-2 gap-px border border-line bg-line">
               {aboutStats.map((stat) => (
                 <div key={stat.label} className="bg-paper p-4 sm:p-5">
-                  <dt className="mono text-[8px] tracking-[0.14em] uppercase text-muted">
+                  <dt className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
                     {stat.label}
                   </dt>
                   <dd className="mt-2 font-display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none font-medium tracking-[-0.03em]">
                     {stat.value}
                   </dd>
-                  <p className="mt-2 text-[10.5px] leading-snug text-muted">{stat.detail}</p>
+                  <p className="mt-2 text-[12px] leading-snug text-muted">{stat.detail}</p>
                 </div>
               ))}
             </dl>
 
-            <p className="mono mt-3 text-[8px] leading-relaxed tracking-[0.14em] uppercase text-muted">
+            <p className="mono mt-3 text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
               One company across construction, interiors, materials and property.
             </p>
           </div>
@@ -183,10 +199,10 @@ export default function AboutPage() {
 
             <div className="lg:col-span-7" data-reveal>
               <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
-                <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+                <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                   One company, end to end
                 </span>
-                <span className="mono text-[8px] tracking-[0.12em] uppercase text-muted">
+                <span className="mono text-[9px] tracking-[0.12em] uppercase text-muted">
                   {String(aboutLayers.length).padStart(2, "0")} disciplines
                 </span>
               </div>
@@ -197,18 +213,18 @@ export default function AboutPage() {
                     key={layer.title}
                     className="grid grid-cols-[auto_1fr_auto] items-start gap-4 border-b border-line py-4 sm:gap-6 sm:py-5"
                   >
-                    <span className="mono pt-1 text-[9px] tracking-[0.14em] text-muted">
+                    <span className="mono pt-1 text-[10px] tracking-[0.14em] text-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <div>
                       <h3 className="font-display text-xl font-medium tracking-[-0.025em]">
                         {layer.title}
                       </h3>
-                      <p className="mt-1.5 max-w-md text-[12.5px] leading-relaxed text-muted">
+                      <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted">
                         {layer.body}
                       </p>
                     </div>
-                    <span className="mono pt-1 text-[8px] tracking-[0.12em] uppercase text-muted">
+                    <span className="mono pt-1 text-[9px] tracking-[0.12em] uppercase text-muted">
                       {layer.tag}
                     </span>
                   </div>
@@ -242,10 +258,10 @@ export default function AboutPage() {
                     href={`/services/${service.slug}`}
                     className="group flex items-start justify-between gap-3 border-b border-line py-3.5"
                   >
-                    <span className="mono pt-1 text-[8px] tracking-[0.12em] text-muted">
+                    <span className="mono pt-1 text-[9px] tracking-[0.12em] text-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex-1 font-display text-[15.5px] leading-tight font-medium tracking-[-0.02em]">
+                    <span className="flex-1 font-display text-[15px] leading-tight font-medium tracking-[-0.02em]">
                       {service.title}
                     </span>
                     <ArrowUpRight className="mt-1 h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-forest" />
@@ -255,7 +271,7 @@ export default function AboutPage() {
 
               <Link
                 href="/services"
-                className="link-underline mt-5 inline-flex text-[13px] font-medium"
+                className="link-underline mt-5 inline-flex text-[14px] font-medium"
                 data-reveal
               >
                 Explore all services
@@ -265,7 +281,7 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6" data-reveal>
               <ProjectCarousel items={aboutProjects} />
-              <p className="mono mt-3 text-[8px] leading-relaxed tracking-[0.14em] uppercase text-muted">
+              <p className="mono mt-3 text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
                 Selected work. Client images are labelled.
               </p>
             </div>
@@ -290,10 +306,10 @@ export default function AboutPage() {
             <div className="lg:col-span-4" data-reveal>
               <div className="flex h-full flex-col bg-forest-2 p-3 sm:p-4">
                 <div className="flex items-center justify-between border-b border-paper/12 pb-2.5">
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Nigeria / 03 branches
                   </span>
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Supply route
                   </span>
                 </div>
@@ -316,16 +332,16 @@ export default function AboutPage() {
                     <h3 className="font-display text-2xl font-medium tracking-[-0.03em]">
                       {branch.city}
                     </h3>
-                    <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-paper/55">
+                    <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-paper/55">
                       {branch.address.join(", ")}
                     </p>
-                    <p className="mono mt-2 text-[8.5px] tracking-[0.12em] uppercase text-paper/45">
+                    <p className="mono mt-2 text-[10px] tracking-[0.12em] uppercase text-paper/45">
                       {branch.region} Nigeria
                     </p>
                   </div>
                   <a
                     href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                    className="mono flex items-center gap-2 border-b border-paper/20 pb-0.5 text-[8.5px] tracking-[0.12em] uppercase text-paper/60 transition-colors hover:text-amber"
+                    className="mono flex items-center gap-2 border-b border-paper/20 pb-0.5 text-[10px] tracking-[0.12em] uppercase text-paper/60 transition-colors hover:text-amber"
                   >
                     <Phone className="h-3 w-3" />
                     Call

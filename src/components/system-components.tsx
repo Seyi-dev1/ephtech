@@ -22,7 +22,7 @@ export default function SystemComponents() {
           <WhatsApp className="h-3.5 w-3.5" />
         </QuoteButton>
 
-        <p className="mono mt-4 text-[9px] leading-relaxed tracking-[0.1em] uppercase text-muted">
+        <p className="mono mt-4 text-[10px] leading-relaxed tracking-[0.1em] uppercase text-muted">
           Supplied as one system. Quantities confirmed on WhatsApp.
         </p>
       </div>
@@ -39,7 +39,7 @@ export default function SystemComponents() {
                   <h4 className="font-display text-lg font-medium tracking-[-0.02em]">
                     {component.name}
                   </h4>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
                     {component.note}
                   </p>
                 </div>

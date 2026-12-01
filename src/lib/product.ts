@@ -17,10 +17,10 @@ export const product: {
   description: string;
   specs: ProductSpec[];
 } = {
-  name: "Ephtech Board",
+  name: "Olavic Dry Wall and Ceiling System",
   category: "Engineered ceiling and wall board",
   description:
-    "A dry, factory-finished board system for suspended ceilings, partitions, wall linings and joinery. Supplied and installed by one team.",
+    "A dry wall and ceiling system for suspended ceilings, partitions, wall linings and joinery. Supplied and installed by one team.",
   specs: [
     {
       key: "thickness",
@@ -59,11 +59,15 @@ export const pillars = [
   },
   {
     title: "Moisture",
-    body: "Formulated for humid Nigerian conditions, resisting swelling, staining and mould growth.",
+    body: "Weatherproof for humid Nigerian conditions. Left out in the rain or washed down, it resists swelling, staining and mould growth.",
+  },
+  {
+    title: "Fire",
+    body: "A fire-retardant formulation that resists flame spread and helps control heat.",
   },
   {
     title: "Speed",
-    body: "Dry installation with zero curing downtime. Cut, fix, joint and paint. No scaffolding, no mess.",
+    body: "Dry installation with zero curing downtime. Cut, fix, joint and paint, on a metal frame that outlasts the timber used behind many POP ceilings.",
   },
 ];
 

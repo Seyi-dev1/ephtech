@@ -47,7 +47,7 @@ export default function BoardVisual({ light = false, compact = false }: { light?
         viewBox={compact ? "52 8 506 474" : "0 0 600 470"}
         className="relative z-10 w-full"
         role="img"
-        aria-label={`Technical illustration of a stacked Ephtech Board cross-section ${dimensionNote}.`}
+        aria-label={`Technical illustration of a stacked Olavic board cross-section ${dimensionNote}.`}
       >
         <defs>
           <linearGradient id="boardTop" x1="0" y1="0" x2="1" y2="1">

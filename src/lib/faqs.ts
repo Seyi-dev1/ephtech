@@ -9,7 +9,7 @@ export const faqs = [
   },
   {
     q: "Can I order a sample?",
-    a: "Yes. Request a sample of the Ephtech Board or the jointing system on WhatsApp, and we will arrange it with the nearest branch.",
+    a: "Yes. Request a sample of Olavic or the jointing system on WhatsApp, and we will arrange it with the nearest branch.",
   },
   {
     q: "Do you supply only, or supply and install?",

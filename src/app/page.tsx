@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import boardProduct from "@/assets/images/board-product.jpg";
 import { branches } from "@/lib/data";
+import { cloudinaryVideo } from "@/lib/cloudinary";
 import { companyServices } from "@/lib/company";
 import { selectedWork } from "@/lib/selected-work";
 import { siteUrl } from "@/lib/site";
 import { WHATSAPP_DISPLAY, WHATSAPP_MESSAGES, whatsappHref } from "@/lib/whatsapp";
 import CompanyHero from "@/components/company-hero";
 import NigeriaMap from "@/components/nigeria-map";
+import OlavicMediaGallery from "@/components/olavic-media-gallery";
 import QuoteButton from "@/components/quote-button";
 import ServiceGalleryCarousel from "@/components/service-gallery-carousel";
 import {
@@ -77,11 +78,11 @@ const structuredData = {
     },
     {
       "@type": "Product",
-      name: "Ephtech Board",
-      brand: { "@type": "Brand", name: "Ephtech" },
-      category: "Engineered building board",
+      name: "Olavic Dry Wall and Ceiling System",
+      brand: { "@type": "Brand", name: "Olavic" },
+      category: "Dry wall and ceiling system",
       description:
-        "A dry board with a factory finish and moisture resistance, made as an alternative to POP, plasterboard and gypsum for ceilings and walls.",
+        "A dry wall and ceiling system with a factory finish and moisture resistance, made as an alternative to POP, plasterboard and gypsum for ceilings and walls.",
       url: `${siteUrl}/board`,
     },
   ],
@@ -89,16 +90,66 @@ const structuredData = {
 
 const boardAdvantages = [
   {
-    lead: "Moisture resistance.",
-    body: "Formulated for humid rooms and wet areas.",
+    lead: "Weatherproof.",
+    body: "It can sit out in the rain and be washed down without swelling or staining.",
   },
   {
-    lead: "Impact resistance.",
-    body: "Resists cracking, sagging and chipped edges.",
+    lead: "Fire retardant.",
+    body: "Made to resist flame spread and keep heat under control.",
+  },
+  {
+    lead: "High strength.",
+    body: "It resists cracking, sagging and chipped edges when the building settles or the surface takes a hit.",
   },
   {
     lead: "Dry install.",
-    body: "Zero curing downtime, so rooms finish sooner.",
+    body: "Cut, fix, joint and paint. There is no curing time and no wet work on site.",
+  },
+];
+
+const boardUses = [
+  "Suspended ceilings",
+  "Wall linings and partitions",
+  "Wet areas and humid rooms",
+  "Joinery and feature walls",
+  "Renovation over existing ceilings",
+];
+
+const olavicInstallation = [
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143117/ephtech/videos/olavic-install-01-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-01"),
+    alt: "Olavic ceiling board fixed to a metal frame on site.",
+    label: "Ceiling grid and board",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143119/ephtech/videos/olavic-install-02-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-02"),
+    alt: "Olavic board being fixed to ceiling tracks on site.",
+    label: "Board fixing on site",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143121/ephtech/videos/olavic-install-03-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-03"),
+    alt: "Installer fixing the Olavic ceiling grid to the roof structure.",
+    label: "Suspended ceiling build",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143122/ephtech/videos/olavic-install-04-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-04"),
+    alt: "Olavic ceiling boards fixed in a stepped layout on site.",
+    label: "Stepped ceiling boards",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143124/ephtech/videos/olavic-install-05-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-05"),
+    alt: "Olavic wall board fixed against an exposed roof structure.",
+    label: "Wall board fixing",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143135/ephtech/videos/olavic-install-06.jpg",
+    alt: "Olavic metal ceiling grid fixed and ready for boards.",
+    label: "Ceiling grid set-out",
   },
 ];
 
@@ -161,11 +212,10 @@ export default function Home() {
                     alt={service.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    placeholder="blur"
                     className="photo-grade object-cover"
                   />
                   <div className="service-card__scrim absolute inset-0" aria-hidden="true" />
-                  <span className="mono absolute top-3 left-3 z-10 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+                  <span className="mono absolute top-3 left-3 z-10 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
                     {service.imageNote}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
@@ -174,7 +224,7 @@ export default function Home() {
                         <h3 className="font-display text-[clamp(1.4rem,2.4vw,2.1rem)] leading-[1.02] font-medium tracking-[-0.03em] text-paper">
                           {service.title}
                         </h3>
-                        <p className="mt-2 max-w-[38ch] text-[12px] leading-relaxed text-paper/75">
+                        <p className="mt-2 max-w-[38ch] text-[13px] leading-relaxed text-paper/75">
                           {service.cardSummary}
                         </p>
                       </div>
@@ -193,7 +243,7 @@ export default function Home() {
               Explore all services
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            <QuoteButton className="link-underline text-[13px] font-medium">
+            <QuoteButton className="link-underline text-[14px] font-medium">
               Start a project
               <WhatsApp className="h-3.5 w-3.5" />
             </QuoteButton>
@@ -221,7 +271,7 @@ export default function Home() {
         </div>
 
         <div className="shell mt-8 flex justify-end" data-reveal>
-          <Link href="/projects" className="link-underline text-[13px] font-medium">
+          <Link href="/projects" className="link-underline text-[14px] font-medium">
             See the work
             <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -229,86 +279,124 @@ export default function Home() {
       </section>
 
       {/* ---------------- products ---------------- */}
-      <section className="section">
+      <section id="products" className="section scroll-mt-24">
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-6" data-reveal>
+            <div className="lg:col-span-7" data-reveal>
               <span className="eyebrow text-muted">Products & materials</span>
-              <h2 className="h2 mt-4">The products we supply.</h2>
+              <h2 className="h2 mt-4">Olavic replaces POP.</h2>
             </div>
             <p className="body-lg lg:col-span-5 lg:col-start-8" data-reveal>
-              Ephtech International imports and supplies a number of building products. At the
-              forefront right now is the Ephtech Board.
+              We supply and install Olavic, a dry wall and ceiling system that replaces POP,
+              plasterboard and gypsum. It is weatherproof, fire retardant and strong enough to
+              take a knock, and it fixes to a metal frame instead of timber.
             </p>
           </div>
 
-          <div className="mt-10 grid lg:grid-cols-12" data-reveal>
-            <Link href="/board" className="group block lg:col-span-7 lg:h-full">
-              <div className="media relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:h-full lg:min-h-[420px]">
-                <Image
-                  src={boardProduct}
-                  alt="Stack of Ephtech boards showing the finished face."
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  placeholder="blur"
-                  className="photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                />
-                <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
-                  Ephtech Board
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-14" data-reveal>
+            <div className="order-2 flex flex-col lg:order-1 lg:col-span-7">
+              <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+                <span className="mono text-[10px] tracking-[0.16em] uppercase text-forest">
+                  Flagship product
                 </span>
-              </div>
-            </Link>
-
-            <div className="relative z-10 mx-4 -mt-8 border border-line bg-paper p-6 sm:mx-6 sm:p-8 lg:col-span-5 lg:mr-0 lg:-ml-14 lg:mt-12 lg:mb-12">
-              <div className="flex items-center justify-between gap-4 border-b border-line pb-3">
-                <span className="mono text-[8.5px] tracking-[0.16em] uppercase text-forest">
-                  At the forefront
-                </span>
-                <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
-                  01 / Flagship
+                <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
+                  01 / System
                 </span>
               </div>
 
-              <h3 className="mt-4 font-display text-3xl font-medium tracking-[-0.03em]">
-                Ephtech Board
+              <h3 className="mt-6 font-display text-[clamp(2rem,3vw,2.75rem)] leading-none font-medium tracking-[-0.035em]">
+                Olavic
               </h3>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
-                A dry board with a factory finish for ceilings, partitions and wall linings. It
-                replaces wet POP and fragile gypsum. It resists moisture and impact, holds a flat
-                face that is ready for paint, and installs without curing downtime.
+              <p className="mono mt-2 text-[10px] tracking-[0.16em] uppercase text-muted">
+                Dry wall and ceiling system
+              </p>
+              <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted">
+                A dry board with a factory finish for suspended ceilings, partitions and wall
+                linings. It replaces POP, plasterboard and gypsum, resists moisture and impact,
+                and arrives ready for paint. No wet trades, no curing time.
               </p>
 
-              <ul className="mt-5 flex flex-col gap-2.5 border-t border-line pt-5">
+              <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-line pt-7 sm:grid-cols-2">
                 {boardAdvantages.map((advantage) => (
-                  <li key={advantage.lead} className="flex items-start gap-2.5">
-                    <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green" />
-                    <span className="text-[12.5px] leading-relaxed text-muted">
-                      <strong className="font-medium text-ink">{advantage.lead}</strong>{" "}
-                      {advantage.body}
-                    </span>
-                  </li>
+                  <div key={advantage.lead} className="flex gap-3">
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-green" />
+                    <div>
+                      <dt className="font-display text-[16px] font-medium tracking-[-0.01em]">
+                        {advantage.lead}
+                      </dt>
+                      <dd className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                        {advantage.body}
+                      </dd>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </dl>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <p className="mono mt-8 text-[9px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+                {boardUses.join(" · ")}
+              </p>
+
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
                 <Link href="/board" className="btn btn-primary">
-                  Explore the board
+                  Explore Olavic
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <Link href="/board#specification" className="link-underline text-[13px] font-medium">
-                  Board specification
+                <Link href="/board#specification" className="link-underline text-[14px] font-medium">
+                  Full specification
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </div>
+
+            <figure className="order-1 lg:order-2 lg:col-span-5">
+              <div className="relative mx-auto aspect-[9/16] w-full max-w-[320px] overflow-hidden border border-line bg-forest sm:max-w-[420px] lg:mr-0 lg:ml-auto">
+                <video controlsList="nodownload"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143111/ephtech/videos/ephtech-board-owner-poster.jpg"
+                  className="h-full w-full object-cover"
+                  aria-label="Olavic walkthrough"
+                >
+                  <source
+                    src={cloudinaryVideo("ephtech/videos/ephtech-board-owner")}
+                    type="video/mp4"
+                  />
+                </video>
+                <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[8px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm sm:text-[9px]">
+                  Walkthrough · 05:01
+                </span>
+              </div>
+              <figcaption className="mono mx-auto mt-3 flex max-w-[320px] items-center justify-between gap-4 text-[9px] tracking-[0.14em] uppercase text-muted sm:max-w-[420px] lg:mr-0 lg:ml-auto">
+                <span>Suspended ceiling installation</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div id="olavic-media" className="mt-16 scroll-mt-24 border-t border-line pt-10" data-reveal>
+            <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <span className="eyebrow text-muted">Installation</span>
+                <h3 className="mt-4 font-display text-[clamp(1.8rem,2.8vw,2.5rem)] leading-[1.05] font-medium tracking-[-0.03em]">
+                  Olavic on site.
+                </h3>
+              </div>
+              <p className="max-w-sm text-[14px] leading-relaxed text-muted lg:col-span-5">
+                Five clips and an on-site still: the metal frame, board fixing and suspended
+                ceiling build.
+              </p>
+            </div>
+            <div className="mt-8">
+              <OlavicMediaGallery installation={olavicInstallation} />
+            </div>
           </div>
 
           <div
-            className="mt-8 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between"
+            className="mt-10 flex flex-col gap-4 border border-line bg-paper px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
             data-reveal
           >
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+              <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                 Also supplied
               </span>
               {[
@@ -319,13 +407,13 @@ export default function Home() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="link-underline text-[12.5px] font-medium"
+                  className="link-underline text-[13px] font-medium"
                 >
                   {item.label}
                 </Link>
               ))}
             </div>
-            <Link href="/services" className="link-underline text-[13px] font-medium">
+            <Link href="/services" className="link-underline text-[14px] font-medium">
               All services
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -354,7 +442,7 @@ export default function Home() {
             {workSteps.map((step, index) => (
               <div key={step.title} className="border-t border-line pt-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="mono text-[9px] tracking-[0.14em] text-muted">
+                  <span className="mono text-[10px] tracking-[0.14em] text-muted">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
@@ -362,7 +450,7 @@ export default function Home() {
                 <h3 className="mt-3 font-display text-xl font-medium tracking-[-0.025em]">
                   {step.title}
                 </h3>
-                <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
+                <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-muted">
                   {step.body}
                 </p>
               </div>
@@ -379,7 +467,7 @@ export default function Home() {
                 The same people carry the brief, the build, the finish and the supply. You are not
                 passed between trades or left to coordinate the gaps.
               </p>
-              <div className="mono mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[8.5px] tracking-[0.14em] uppercase text-muted">
+              <div className="mono mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[10px] tracking-[0.14em] uppercase text-muted">
                 <span>One accountable team</span>
                 <span>Lagos, Owerri and Aba</span>
                 <span>Seven service divisions</span>
@@ -418,10 +506,10 @@ export default function Home() {
             <div className="lg:col-span-4" data-reveal>
               <div className="flex h-full flex-col bg-forest p-3 text-paper sm:p-4">
                 <div className="flex items-center justify-between border-b border-paper/12 pb-2.5">
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Nigeria / 03 branches
                   </span>
-                  <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-paper/60">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-paper/60">
                     Supply route
                   </span>
                 </div>
@@ -429,11 +517,11 @@ export default function Home() {
                   <NigeriaMap />
                 </div>
                 <div className="flex items-center gap-5 border-t border-paper/12 pt-2.5">
-                  <span className="mono flex items-center gap-2 text-[8px] tracking-[0.12em] uppercase text-paper/60">
+                  <span className="mono flex items-center gap-2 text-[9px] tracking-[0.12em] uppercase text-paper/60">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber" />
                     Active branch
                   </span>
-                  <span className="mono flex items-center gap-2 text-[8px] tracking-[0.12em] uppercase text-paper/60">
+                  <span className="mono flex items-center gap-2 text-[9px] tracking-[0.12em] uppercase text-paper/60">
                     <span className="w-5 border-t border-dashed border-amber/60" />
                     Supply route
                   </span>
@@ -454,16 +542,16 @@ export default function Home() {
                     <h3 className="font-display text-2xl font-medium tracking-[-0.03em]">
                       {branch.city}
                     </h3>
-                    <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
+                    <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-muted">
                       {branch.address.join(", ")}
                     </p>
-                    <p className="mono mt-2 text-[8.5px] tracking-[0.12em] uppercase text-muted">
+                    <p className="mono mt-2 text-[10px] tracking-[0.12em] uppercase text-muted">
                       {branch.region} Nigeria
                     </p>
                   </div>
                   <a
                     href={`tel:${branch.phone.replace(/\s/g, "")}`}
-                    className="mono flex items-center gap-2 border-b border-line pb-0.5 text-[8.5px] tracking-[0.12em] uppercase text-muted transition-colors hover:text-forest"
+                    className="mono flex items-center gap-2 border-b border-line pb-0.5 text-[10px] tracking-[0.12em] uppercase text-muted transition-colors hover:text-forest"
                   >
                     <Phone className="h-3 w-3" />
                     Call
@@ -487,7 +575,7 @@ export default function Home() {
               <Phone className="h-4 w-4" />
               {WHATSAPP_DISPLAY}
             </a>
-            <Link href="/contact" className="link-underline text-[13px] font-medium sm:ml-2">
+            <Link href="/contact" className="link-underline text-[14px] font-medium sm:ml-2">
               Full contact details
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
@@ -510,7 +598,7 @@ export default function Home() {
                 A room, a building, a road or a property. We will confirm the scope and the right
                 team to lead it.
               </p>
-              <p className="mono mt-5 text-[8.5px] leading-relaxed tracking-[0.12em] uppercase text-forest/55">
+              <p className="mono mt-5 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-forest/55">
                 Brief · Scope · Programme · One accountable team
               </p>
             </div>

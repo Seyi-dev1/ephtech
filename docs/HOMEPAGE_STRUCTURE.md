@@ -2,7 +2,7 @@
 
 **Status:** first implementation pass, 24 November 2026.
 
-The site has pivoted from an Ephtech Board microsite to a company-first website
+The site has pivoted from an Olavic microsite to a company-first website
 for Ephtech International Limited. The board remains a product page.
 
 ## Routes
@@ -13,7 +13,7 @@ for Ephtech International Limited. The board remains a product page.
 /services                 Services
 /services/[slug]          Individual service pages
 /projects                 Selected work across the company
-/board                    Ephtech Board product page
+/board                    Olavic product page
 /contact                  Contact and project enquiry
 ```
 
@@ -26,7 +26,7 @@ for Ephtech International Limited. The board remains a product page.
    can take one service or combine several.
 4. **Selected work** — four project cards spanning interiors, construction and
    real estate, labelled as completed work.
-5. **Products & materials** — Ephtech Board featured as one product within the
+5. **Products & materials** — Olavic featured as one product within the
    wider range.
 6. **How we work** — four working principles and a full-width site-team image.
    No fixed sequence or mandatory package.

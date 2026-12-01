@@ -1,6 +1,5 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
 import {
   useEffect,
   useRef,
@@ -8,7 +7,6 @@ import {
   type KeyboardEvent,
   type TouchEvent,
 } from "react";
-import boardProduct from "@/assets/images/board-product.jpg";
 import BoardVisual from "@/components/board-visual";
 import { ArrowRight } from "@/components/icons";
 import { cloudinaryVideo } from "@/lib/cloudinary";
@@ -19,34 +17,27 @@ type Slide = {
   caption: string;
   video?: string;
   poster?: string;
-  image?: StaticImageData;
 };
 
 const slides: Slide[] = [
   {
     id: "board",
-    label: "Board",
-    caption: "Board, engineered core",
-  },
-  {
-    id: "board-product",
-    label: "Product",
-    caption: "The board, factory-finished",
-    image: boardProduct,
+    label: "Olavic",
+    caption: "Olavic, engineered core",
   },
   {
     id: "packaging",
     label: "Packaging",
     caption: "Packed for dispatch",
     video: cloudinaryVideo("ephtech/videos/ephtech-board-packaging"),
-    poster: "/videos/ephtech-board-packaging-poster.jpg",
+    poster: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143113/ephtech/videos/ephtech-board-packaging-poster.jpg",
   },
   {
     id: "installation",
     label: "Installation",
     caption: "On-site installation",
     video: cloudinaryVideo("ephtech/videos/ephtech-board-installation"),
-    poster: "/videos/ephtech-board-installation-poster.jpg",
+    poster: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143109/ephtech/videos/ephtech-board-installation-poster.jpg",
   },
 ];
 
@@ -144,7 +135,7 @@ export default function BoardMediaCarousel() {
         <div
           className="grid w-full grid-cols-2 gap-x-4 gap-y-2.5 sm:flex sm:w-auto sm:flex-wrap sm:gap-x-5 sm:gap-y-2"
           role="group"
-          aria-label="Choose board media"
+          aria-label="Choose Olavic media"
         >
           {slides.map((slide, index) => (
             <button
@@ -163,7 +154,7 @@ export default function BoardMediaCarousel() {
             </button>
           ))}
         </div>
-        <span className="mono hidden text-[9px] tracking-[0.14em] text-muted sm:inline">
+        <span className="mono hidden text-[10px] tracking-[0.14em] text-muted sm:inline">
           {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
         </span>
       </div>
@@ -172,7 +163,7 @@ export default function BoardMediaCarousel() {
         id="board-media-panel"
         role="region"
         aria-roledescription="carousel"
-        aria-label="Board media"
+        aria-label="Olavic media"
         tabIndex={0}
         onKeyDown={onKeyDown}
         onTouchStart={onTouchStart}
@@ -203,7 +194,7 @@ export default function BoardMediaCarousel() {
                 aria-hidden={!isActive}
               >
                 {slide.video && slide.poster ? (
-                  <video
+                  <video controlsList="nodownload"
                     ref={(element) => {
                       videoRefs.current[index] = element;
                     }}
@@ -219,15 +210,6 @@ export default function BoardMediaCarousel() {
                     className="mx-auto block h-full w-auto max-w-full cursor-pointer object-contain"
                     aria-label={`${slide.label} video`}
                   />
-                ) : slide.image ? (
-                  <Image
-                    src={slide.image}
-                    alt="Stack of Ephtech boards showing the factory-finished face."
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    placeholder="blur"
-                    className="object-contain p-1 sm:p-4"
-                  />
                 ) : null}
                 {slide.video && isActive && !playing ? (
                   <button
@@ -239,7 +221,7 @@ export default function BoardMediaCarousel() {
                     <span className="flex h-16 w-16 items-center justify-center rounded-full border border-ink/20 bg-paper/90 text-forest shadow-sm backdrop-blur-sm transition-colors hover:border-ink hover:bg-ink hover:text-paper">
                       <PlayIcon />
                     </span>
-                    <span className="mono bg-paper/90 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-forest">
+                    <span className="mono bg-paper/90 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-forest">
                       Play {slide.label.toLowerCase()}
                     </span>
                   </button>
@@ -271,7 +253,7 @@ export default function BoardMediaCarousel() {
         <span
           aria-live="polite"
           aria-atomic="true"
-          className="mono text-[10px] tracking-[0.14em] uppercase text-muted sm:text-[8px]"
+          className="mono text-[10px] tracking-[0.14em] uppercase text-muted sm:text-[9px]"
         >
           {activeSlide.caption}
         </span>

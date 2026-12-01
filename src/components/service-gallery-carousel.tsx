@@ -140,7 +140,7 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
             aria-hidden={index >= items.length ? true : undefined}
           >
             {item.video ? (
-              <video
+              <video controlsList="nodownload"
                 src={item.video}
                 poster={typeof item.image === "string" ? item.image : item.image.src}
                 controls
@@ -171,7 +171,7 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
                 className="pointer-events-none photo-grade object-cover"
               />
             )}
-            <span className="mono absolute top-3 left-3 z-10 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+            <span className="mono absolute top-3 left-3 z-10 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
               {item.note}
             </span>
           </div>

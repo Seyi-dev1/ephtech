@@ -16,34 +16,49 @@ export const metadata: Metadata = {
 
 const introMedia = [
   {
-    src: "/media/finish-interiors/04.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142962/ephtech/media/finish-interiors/04.jpg",
     alt: "Completed office interior with a suspended ceiling and wall panels.",
     note: "Completed work",
   },
   {
-    src: "/media/finish-interiors/02.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142957/ephtech/media/finish-interiors/02.jpg",
     alt: "Finished living room with a panel wall and a white ceiling.",
     note: "Completed work",
   },
   {
-    src: "/media/finish-interiors/18.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142992/ephtech/media/finish-interiors/18.jpg",
     alt: "Staircase with a panelled wall and concealed lighting.",
     note: "Completed work",
   },
   {
-    src: "/media/design-build/05.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142899/ephtech/media/design-build/05.jpg",
     alt: "Completed two storey building with balconies.",
     note: "Client site",
   },
   {
-    src: "/media/finish-interiors/17.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142990/ephtech/media/finish-interiors/17.jpg",
     alt: "Cathedral ceiling with a feature cross.",
     note: "Completed work",
   },
   {
-    src: "/media/finish-interiors/01.jpg",
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142955/ephtech/media/finish-interiors/01.jpg",
     alt: "Suspended ceiling with a concealed blue light cove.",
     note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143051/ephtech/media/finish-interiors/47.jpg",
+    alt: "Double-height reception hall with a chandelier and feature staircase.",
+    note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143040/ephtech/media/finish-interiors/41.jpg",
+    alt: "Built-in media wall with display niches and a television.",
+    note: "Completed work",
+  },
+  {
+    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142932/ephtech/media/design-build/19.jpg",
+    alt: "Apartment block under construction with brick and stone cladding.",
+    note: "Client site",
   },
 ];
 
@@ -81,10 +96,9 @@ export default function ServicesPage() {
                       alt={service.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, 50vw"
-                      placeholder="blur"
-                      className="photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                        className="photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.02]"
                     />
-                    <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+                    <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
                       {service.imageNote}
                     </span>
                   </div>
@@ -95,10 +109,10 @@ export default function ServicesPage() {
                       </h3>
                       <ArrowUpRight className="mt-1.5 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-forest" />
                     </div>
-                    <p className="mt-2 max-w-xl text-[13.5px] leading-relaxed text-muted">
+                    <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-muted">
                       {service.summary}
                     </p>
-                    <p className="mono mt-3 text-[8px] leading-relaxed tracking-[0.1em] uppercase text-muted">
+                    <p className="mono mt-3 text-[9px] leading-relaxed tracking-[0.1em] uppercase text-muted">
                       {service.capabilities.slice(0, 3).join(" · ")}
                     </p>
                   </div>
@@ -122,7 +136,7 @@ export default function ServicesPage() {
               </p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9" data-reveal>
-              <p className="mono text-[8.5px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+              <p className="mono text-[10px] leading-relaxed tracking-[0.12em] uppercase text-muted">
                 One service or several. Same standard.
               </p>
               <div className="mt-5 flex flex-col gap-3">
@@ -157,7 +171,7 @@ export default function ServicesPage() {
                   <h3 className="font-display text-xl font-medium tracking-[-0.025em]">
                     {principle.title}
                   </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{principle.body}</p>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted">{principle.body}</p>
                 </div>
               ))}
             </div>

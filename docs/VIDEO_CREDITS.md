@@ -2,9 +2,16 @@
 
 ## Hosting
 
-All MP4 files are hosted on Cloudinary under `ephtech/videos/`. The local
-`public/videos/**/*.mp4` files are ignored by Git and are not part of the
-repository. Posters remain local in `public/media/` and `public/videos/`.
+All MP4 files and website stills/posters are hosted on Cloudinary.
+
+- Videos: `ephtech/videos/…`
+- Images and posters: `ephtech/media/…` for gallery images and
+  `ephtech/videos/…` for video posters, using the image upload endpoint.
+- The site references the Cloudinary URLs. Local copies remain in
+  `public/media/` and `public/videos/` as source fallbacks, but they are not
+  referenced by the site.
+- Local `public/videos/**/*.mp4` files are ignored by Git and are not part of
+  the repository.
 
 ## Company hero — temporary four-scene montage
 
@@ -54,12 +61,19 @@ projects when the client supplies suitable horizontal footage.
 ## Interior Finishing gallery (client-supplied)
 
 - Source folder: `~/Desktop/ephtech-media/_sorted/03-finish-interiors/`.
-- Cloudinary: `ephtech/videos/finish-interiors/01` through `06`.
+- Cloudinary: `ephtech/videos/finish-interiors/01` through `09`. `video-10`
+  reuses `ephtech/videos/olavic/install-04`.
 - Posters: `public/media/finish-interiors/video-01.jpg` through
-  `video-06.jpg`.
+  `video-10.jpg`.
 - Six client clips, each trimmed to the first 20 seconds for the gallery,
   transcoded for web and played only on request. `06.mp4` is the root
   `kitchen.mp4`.
+- `07` was added from `~/Desktop/possibly-missed/WhatsApp Video 2026-11-26 at
+  16.01.33 (1).mp4` (17.2s, completed staircase and ceiling). `video-08.jpg` is
+  a still from the 1.5-second corridor clip in the same folder and is used as
+  an image rather than a video. `09` was added from
+  `~/Downloads/WhatsApp Video 2026-11-27 at 17.17.45 (1).mp4`, and `10` is the
+  clip already hosted as `olavic/install-04`.
 - Confirm project permissions before public launch.
 
 ## Cathedral installation (owner-supplied)
@@ -69,3 +83,58 @@ projects when the client supplies suitable horizontal footage.
 - Duration: 24.7 seconds, 480 × 848 portrait, muted in the rail.
 - Usage: homepage "Built on site" feature (section 03).
 - Confirm ownership and permission before naming the client or building.
+
+## Olavic — product owner walkthrough (client-supplied)
+
+- Source: `~/Downloads/WhatsApp Video 2026-11-27 at 17.17.46.mp4` (WhatsApp export).
+- Cloudinary: `ephtech/videos/ephtech-board-owner`
+- Poster: `public/videos/ephtech-board-owner-poster.jpg` (frame from the clip).
+- Duration: **5:01**, 576 × 1024 portrait with audio.
+- Unlike the gallery clips, this one is **not muted**: it carries the product
+  owner's spoken explanation and is presented with native video controls in the
+  homepage "Products & materials" section and the `/board` walkthrough section.
+- Content summary: the owner presents the board as a weatherproof,
+  fire-retardant, factory-finished alternative to POP, plasterboard and gypsum,
+  installed on a metal frame rather than timber. Treat the fire-retardant claim
+  as the owner's description until test certification is supplied.
+
+## Olavic installation media (client-supplied)
+
+- Source folder: `~/Desktop/olavic-board-installation/`.
+- Cloudinary: `ephtech/videos/olavic/install-01` through `install-05`.
+- Posters and stills: `public/videos/olavic-install-01-poster.jpg` through
+  `olavic-install-05-poster.jpg`, plus the cropped site still
+  `olavic-install-06.jpg`.
+- Source mapping:
+  - `install-01` — `WhatsApp Video 2026-11-27 at 17.17.45.mp4` (9.7s).
+  - `install-02` — `WhatsApp Video 206-11-27 at 17.17.45.mp4` (18.7s).
+  - `install-03` — `olavic1.mp4` (20.7s).
+  - `install-04` — `WhatsApp Video 2026-11-7 at 17.17.45.mp4` (25.6s).
+  - `install-05` — `o.mp4` (7.5s).
+  - `olavic-install-06.jpg` — cropped from
+    `WhatsApp Image 2026-11-27 at 17.17.46.jpeg`; the phone status bar and
+    "Reset" overlay were removed.
+- All five clips are portrait client site media with audio. They show the metal
+  frame, board fixing, wall board and suspended ceiling build. They are used in
+  the Olavic installation carousel on the homepage, which scrolls horizontally
+  at every breakpoint and has arrow controls on desktop.
+- Confirm project permissions before public launch.
+
+## Assumpta Catholic Cathedral case study (client-supplied)
+
+- Client: Assumpta Catholic Cathedral, Owerri, Imo State.
+- Source walkthrough: `~/Desktop/casestudy-material.mp4` (2:09, 576 × 1024
+  portrait, with audio). Uploaded to Cloudinary as
+  `ephtech/videos/case-studies/assumpta-cathedral/kitchen-walkthrough`.
+- Poster: `public/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg`.
+- During media:
+  - Ceiling installation clip `~/Desktop/cathedral1.mp4` (byte-identical to the
+    hosted `ephtech/videos/olavic/install-02`), used in the case study carousel.
+  - Kitchen during photo copied from `~/Desktop/cathedral2.jpeg` to
+    `public/media/case-studies/assumpta-cathedral/kitchen-during.jpg`.
+- Usage: the `/board` case study section and the `/services/interior-finishing`
+  teaser.
+- The walkthrough records the owner saying Olavic board was used for the kitchen
+  walls and ceiling, and for the cabinets, with the sink area finished as part of
+  the scheme.
+- Permission granted to use the client name, location and footage.

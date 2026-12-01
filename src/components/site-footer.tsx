@@ -17,22 +17,22 @@ export default function SiteFooter() {
               <span className="font-display text-2xl font-semibold tracking-[-0.03em]">
                 EPHTECH
               </span>
-              <span className="mono text-[8px] tracking-[0.26em] text-paper/60">
+              <span className="mono text-[9px] tracking-[0.26em] text-paper/60">
                 INTERNATIONAL
               </span>
             </div>
-            <p className="mt-5 max-w-xs text-[13px] leading-relaxed text-paper/60">
+            <p className="mt-5 max-w-xs text-[14px] leading-relaxed text-paper/60">
               A multi-disciplinary construction, materials and interior finishing company.
               Durable, cost-effective work delivered with engineering integrity and client
               satisfaction.
             </p>
-            <div className="mono mt-6 text-[8.5px] tracking-[0.14em] uppercase text-paper/55">
+            <div className="mono mt-6 text-[10px] tracking-[0.14em] uppercase text-paper/55">
               RC 1216055
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <span className="mono text-[8.5px] tracking-[0.16em] uppercase text-paper/55">
+            <span className="mono text-[10px] tracking-[0.16em] uppercase text-paper/55">
               Explore
             </span>
             <ul className="mt-4 space-y-2.5">
@@ -40,7 +40,7 @@ export default function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[13px] text-paper/65 transition-colors hover:text-amber"
+                    className="text-[14px] text-paper/65 transition-colors hover:text-amber"
                   >
                     {link.label}
                   </Link>
@@ -50,10 +50,10 @@ export default function SiteFooter() {
           </div>
 
           <div className="lg:col-span-3">
-            <span className="mono text-[8.5px] tracking-[0.16em] uppercase text-paper/55">
+            <span className="mono text-[10px] tracking-[0.16em] uppercase text-paper/55">
               Contact
             </span>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-paper/65">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-paper/65">
               <li>
                 <a href="tel:+2348032519288" className="transition-colors hover:text-amber">
                   +234 803 251 9288
@@ -76,10 +76,10 @@ export default function SiteFooter() {
           </div>
 
           <div className="lg:col-span-2">
-            <span className="mono text-[8.5px] tracking-[0.16em] uppercase text-paper/55">
+            <span className="mono text-[10px] tracking-[0.16em] uppercase text-paper/55">
               Branches
             </span>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-paper/65">
+            <ul className="mt-4 space-y-2.5 text-[14px] text-paper/65">
               {[
                 { city: "Lagos", region: "South-West" },
                 { city: "Owerri", region: "South-East" },
@@ -87,7 +87,7 @@ export default function SiteFooter() {
               ].map((branch) => (
                 <li key={branch.city} className="flex items-baseline justify-between gap-3">
                   <span>{branch.city}</span>
-                  <span className="mono text-[8px] tracking-[0.12em] uppercase text-paper/40">
+                  <span className="mono text-[9px] tracking-[0.12em] uppercase text-paper/40">
                     {branch.region}
                   </span>
                 </li>
@@ -106,22 +106,22 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-paper/10 pt-5 sm:flex-row sm:items-center">
-          <p className="mono text-[8px] tracking-[0.12em] uppercase text-paper/55">
+          <p className="mono text-[9px] tracking-[0.12em] uppercase text-paper/55">
             © 2026 Ephtech International Ltd · RC 1216055
           </p>
-          <p className="mono text-[8px] tracking-[0.12em] uppercase text-paper/60">
+          <p className="mono text-[9px] tracking-[0.12em] uppercase text-paper/60">
             Building materials · Construction · Interior finishings
           </p>
           <div className="flex gap-4">
             <Link
               href="/privacy"
-              className="mono text-[8px] tracking-[0.12em] uppercase text-paper/55 transition-colors hover:text-amber"
+              className="mono text-[9px] tracking-[0.12em] uppercase text-paper/55 transition-colors hover:text-amber"
             >
               Privacy
             </Link>
             <Link
               href="/terms"
-              className="mono text-[8px] tracking-[0.12em] uppercase text-paper/55 transition-colors hover:text-amber"
+              className="mono text-[9px] tracking-[0.12em] uppercase text-paper/55 transition-colors hover:text-amber"
             >
               Terms
             </Link>

@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import companyHero from "@/assets/images/company-hero.jpg";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
-import { cloudinaryVideo } from "@/lib/cloudinary";
+import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
+
+const companyHero = cloudinaryImage("ephtech/assets/images/company-hero");
 
 export default function CompanyHero() {
   return (
@@ -19,14 +20,14 @@ export default function CompanyHero() {
           sizes="100vw"
           className="hero-image__poster"
         />
-        <video
+        <video controlsList="nodownload"
           className="hero-image__video"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster="/videos/company-hero-poster.jpg"
+          poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143107/ephtech/videos/company-hero-poster.jpg"
           aria-hidden="true"
         >
           <source src={cloudinaryVideo("ephtech/videos/company-hero")} type="video/mp4" />
@@ -44,7 +45,7 @@ export default function CompanyHero() {
           <div className="hero-image__body mt-auto grid gap-10 pt-10 pb-[clamp(140px,22vh,220px)] lg:grid-cols-12 lg:items-end lg:gap-7 lg:pb-[clamp(90px,14vh,150px)]">
             <div className="lg:col-span-9">
               <span
-                className="mono mb-5 block text-[9px] tracking-[0.16em] uppercase text-paper/55"
+                className="mono mb-5 block text-[10px] tracking-[0.16em] uppercase text-paper/55"
                 data-hero-fade
               >
                 Ephtech International Limited · RC 1216055
@@ -88,7 +89,7 @@ export default function CompanyHero() {
           </div>
         </div>
       </div>
-      <span className="mono absolute right-[clamp(20px,4vw,64px)] bottom-[clamp(24px,4vw,44px)] z-10 text-[7.5px] tracking-[0.14em] uppercase text-paper/45">
+      <span className="mono absolute right-[clamp(20px,4vw,64px)] bottom-[clamp(24px,4vw,44px)] z-10 text-[9px] tracking-[0.14em] uppercase text-paper/70">
         Illustrative brand imagery
       </span>
     </section>

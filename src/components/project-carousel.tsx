@@ -116,16 +116,16 @@ export default function ProjectCarousel({
           aria-hidden="true"
         />
 
-        <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+        <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
           {activeItem.note}
         </span>
-        <span className="mono absolute top-3 right-3 bg-forest/45 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-paper/80 backdrop-blur-sm">
+        <span className="mono absolute top-3 right-3 bg-forest/45 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-paper/80 backdrop-blur-sm">
           {String(active + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
         </span>
 
         <div className="absolute inset-x-0 bottom-0 p-5">
           <div aria-live="polite" aria-atomic="true">
-            <span className="mono block text-[8px] tracking-[0.14em] uppercase text-amber/90">
+            <span className="mono block text-[9px] tracking-[0.14em] uppercase text-amber/90">
               {activeItem.service}
             </span>
             <p className="mt-1.5 font-display text-[clamp(1.3rem,2vw,1.8rem)] leading-[1.05] font-medium tracking-[-0.03em] text-paper">
@@ -133,7 +133,7 @@ export default function ProjectCarousel({
             </p>
             <Link
               href={activeItem.href}
-              className="link-underline mt-2.5 inline-flex text-[11.5px] font-medium text-paper"
+              className="link-underline mt-2.5 inline-flex text-[12px] font-medium text-paper"
             >
               View service
               <ArrowUpRight className="h-3 w-3" />

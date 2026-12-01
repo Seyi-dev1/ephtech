@@ -15,7 +15,7 @@ Prepared: 13 Nov 2026
 
 | Business | What it sells | Buyer | Sales cycle |
 |---|---|---|---|
-| **Ephtech Board** | Engineered boards + ceiling/partition systems | Architects, developers, contractors, distributors, homeowners | Days–weeks, repeat |
+| **Olavic** | Engineered boards + ceiling/partition systems | Architects, developers, contractors, distributors, homeowners | Days–weeks, repeat |
 | **Construction services** | Contracting, civil/structural, QS, interiors, real estate | Developers, institutions, private clients | Weeks–months, tender/relationship |
 
 Six service divisions: materials supply, interior finishing, general contracting, civil & structural, quantity surveying, real estate development.
@@ -35,9 +35,9 @@ That is a genuine differentiator against both POP artisans and gypsum merchants.
 ## 2. Strategic read
 
 ### The wedge
-Ephtech Board is the only scalable, repeatable, productised revenue line. Contracting is project-based and lumpy. The website's job is:
+Olavic is the only scalable, repeatable, productised revenue line. Contracting is project-based and lumpy. The website's job is:
 
-1. Make **Ephtech Board** feel like a real engineered system, not a commodity board.
+1. Make **Olavic** feel like a real engineered system, not a commodity board.
 2. Convert that attention into **quote requests** and **specifier downloads**.
 3. Use the services division as proof of competence and a second revenue path.
 
@@ -125,7 +125,7 @@ the bottom action bar.
 2. **Hero** — full-bleed interior photograph with a forest wash that keeps the image legible under the type. Oversized two-line statement ("Built for *durability*.") in paper with an amber serif-italic accent, revealed by a diagonal slash wipe. Two glass value tags ("Moisture-resistant", "Dry install · 0 curing"), a one-line subhead, and the CTAs sit over the image. A technical glass plate on the right names the board, dimensions and the setting. The foot of the hero is a translucent spec facts bar (`12.5 mm · 1200 × 2400 · Moisture-resistant · 0 hrs`) and the slow capabilities marquee. Light wordmark and glass Menu pill at the top; cream capsule on scroll.
 3. **Proof strip** — 3 branches, years active, m² supplied, projects delivered. Real numbers only. Count-up on view.
 4. **The problem** — "POP cracks. Gypsum swells. Both cost you twice." Three short points with macro imagery. Editorial, lots of whitespace.
-5. **Flagship intro** — Ephtech Board as a material study: edge profile, core, surface. Three pillars: strength, moisture, speed. Link to `/board`.
+5. **Flagship intro** — Olavic as a material study: edge profile, core, surface. Three pillars: strength, moisture, speed. Link to `/board`.
 6. **Interactive comparison** — POP vs Gypsum vs Ephtech across durability, moisture, speed, finish, lifecycle cost. Tabs or drag slider. This is the most persuasive section on the site.
 7. **Applications** — one axonometric room cutaway, **One room, four studies**, building up through four cumulative layers: suspended ceiling → partition → feature wall → turnkey fit-out. Numbered tabs (roving tabindex, arrow keys) drive the layer build, alongside a 4:3 photography plate and the study copy. The stage is a static drawing on an architectural grid — no rotation, no 3D viewer, no scroll-jacking. Ghost layers show what is still to come; reduced motion shows the complete stack at rest.
 8. **Services** — six numbered divisions, accordion, each with 3 deliverables.
@@ -133,7 +133,7 @@ the bottom action bar.
 10. **Process** — Specify → Quote → Supply → Install → Handover. Animated connecting line.
 11. **Testimonial / client logos** — only when real.
 12. **Locations** — stylised map, 3 nodes, addresses, delivery note.
-13. **Lead magnet** — "Download the Ephtech Board spec sheet" (ungated for specifiers).
+13. **Lead magnet** — "Download the Olavic spec sheet" (ungated for specifiers).
 14. **Footer** — full NAP, RC, socials, privacy, credit.
 
 ### `/board` (the money page)
@@ -363,7 +363,7 @@ Track events: `quote_submit`, `whatsapp_click`, `call_click`, `datasheet_downloa
 
 ## 17. Beyond the website (worth telling the owner)
 
-- Register the **Ephtech Board** trademark.
+- Register the **Olavic** trademark.
 - Get an independent lab test for fire rating and moisture absorption. Publish the results. This is the single biggest differentiator available and almost no local competitor has it.
 - Publish a proper technical datasheet and installation manual — specifiers need them to write Ephtech into a BOQ.
 - Set up Google Business Profiles for all three branches with photos.

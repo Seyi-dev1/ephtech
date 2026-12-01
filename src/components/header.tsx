@@ -160,7 +160,7 @@ export default function Header() {
             aria-label="Request a quote on WhatsApp"
           >
             <WhatsApp className="h-4 w-4" />
-            <span className="text-[12px] font-medium">Quote</span>
+            <span className="text-[13px] font-medium">Quote</span>
           </a>
 
           <button

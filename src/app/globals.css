@@ -11,7 +11,8 @@
   --stone: #eae3d3;
   --fog: #d2cec4;
   --line: #d8d0be;
-  --muted: #6e6b5f;
+  /* Darkened from #6e6b5f so small text clears AA on both paper surfaces. */
+  --muted: #5f5c52;
 }
 
 @theme inline {
@@ -52,6 +53,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
 ::selection {
   background: var(--amber);
   color: var(--forest);
@@ -77,14 +93,15 @@ body {
 
 .eyebrow {
   font-family: var(--font-plex), ui-monospace, monospace;
-  font-size: 10.5px;
+  font-size: 11.5px;
   line-height: 1.45;
-  letter-spacing: 0.19em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .mono {
-  font-family: var(--font-plex), ui-monospace, monospace;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 .display {

@@ -9,7 +9,7 @@ export default function HeroBoard() {
         viewBox="0 150 640 385"
         className="hero-board__svg"
         role="img"
-        aria-label="Axonometric drawing of the Ephtech Board system floating at an angle with dimension lines. Final dimensions are confirmed on quotation."
+        aria-label="Axonometric drawing of the Olavic system floating at an angle with dimension lines. Final dimensions are confirmed on quotation."
       >
         <defs>
           <linearGradient id="hbTop" x1="0.06" y1="0" x2="0.92" y2="1">
@@ -156,7 +156,7 @@ export default function HeroBoard() {
           </g>
           <g data-board-label>
             <text x="460" y="179" fontSize="11" letterSpacing="2" fill="#0b2b20" fillOpacity="0.78">
-              EPHTECH BOARD
+              OLAVIC
             </text>
             <text
               x="626"

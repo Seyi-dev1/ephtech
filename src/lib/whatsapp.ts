@@ -6,9 +6,9 @@ export const WHATSAPP_MESSAGES = {
     "Hello Ephtech, I would like to speak with the inventory team about a quote.",
   general: "Hello Ephtech, I would like to discuss a project.",
   system:
-    "Hello Ephtech, I would like a quote for the full Ephtech Board system. It includes the board, ceiling grid, channels, studs, fasteners and jointing compound.",
+    "Hello Ephtech, I would like a quote for the full Olavic system. It includes the board, ceiling grid, channels, studs, fasteners and jointing compound.",
   sample:
-    "Hello Ephtech, I would like to request a sample of the Ephtech Board and its jointing system.",
+    "Hello Ephtech, I would like to request a sample of Olavic and its jointing system.",
   schedule:
     "Hello Ephtech, I would like to send drawings for a material schedule and quotation.",
 };

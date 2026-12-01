@@ -1,43 +1,25 @@
-import hero from "@/assets/images/hero.jpg";
-import problemSite from "@/assets/images/problem-site.jpg";
-import appCeiling from "@/assets/images/app-ceiling.jpg";
-import appPartition from "@/assets/images/app-partition.jpg";
-import appWall from "@/assets/images/app-wall.jpg";
-import appFitout from "@/assets/images/app-fitout.jpg";
-import projectResidence from "@/assets/images/project-residence.jpg";
-import projectCivic from "@/assets/images/project-civic.jpg";
-import projectCommercial from "@/assets/images/project-commercial.jpg";
-import siteDrone from "@/assets/images/site-drone.jpg";
-import drafting from "@/assets/images/drafting.jpg";
-import office from "@/assets/images/office.jpg";
-import ceilingDetail from "@/assets/images/ceiling-detail.jpg";
-import featureWall from "@/assets/images/feature-wall.jpg";
-import hallWorks from "@/assets/images/hall-works.jpg";
-import heroInstall from "@/assets/images/hero-install.jpg";
-import interiorWorks from "@/assets/images/interior-works.jpg";
-import mediaWall from "@/assets/images/media-wall.jpg";
-import panelInstall from "@/assets/images/panel-install.jpg";
+import { cloudinaryImage } from "@/lib/cloudinary";
 
 export const images = {
-  hero,
-  problemSite,
-  appCeiling,
-  appPartition,
-  appWall,
-  appFitout,
-  projectResidence,
-  projectCivic,
-  projectCommercial,
-  siteDrone,
-  drafting,
-  office,
-  ceilingDetail,
-  featureWall,
-  hallWorks,
-  heroInstall,
-  interiorWorks,
-  mediaWall,
-  panelInstall,
+  hero: cloudinaryImage("ephtech/assets/images/hero"),
+  problemSite: cloudinaryImage("ephtech/assets/images/problem-site"),
+  appCeiling: cloudinaryImage("ephtech/assets/images/app-ceiling"),
+  appPartition: cloudinaryImage("ephtech/assets/images/app-partition"),
+  appWall: cloudinaryImage("ephtech/assets/images/app-wall"),
+  appFitout: cloudinaryImage("ephtech/assets/images/app-fitout"),
+  projectResidence: cloudinaryImage("ephtech/assets/images/project-residence"),
+  projectCivic: cloudinaryImage("ephtech/assets/images/project-civic"),
+  projectCommercial: cloudinaryImage("ephtech/assets/images/project-commercial"),
+  siteDrone: cloudinaryImage("ephtech/assets/images/site-drone"),
+  drafting: cloudinaryImage("ephtech/assets/images/drafting"),
+  office: cloudinaryImage("ephtech/assets/images/office"),
+  ceilingDetail: cloudinaryImage("ephtech/assets/images/ceiling-detail"),
+  featureWall: cloudinaryImage("ephtech/assets/images/feature-wall"),
+  hallWorks: cloudinaryImage("ephtech/assets/images/hall-works"),
+  heroInstall: cloudinaryImage("ephtech/assets/images/hero-install"),
+  interiorWorks: cloudinaryImage("ephtech/assets/images/interior-works"),
+  mediaWall: cloudinaryImage("ephtech/assets/images/media-wall"),
+  panelInstall: cloudinaryImage("ephtech/assets/images/panel-install"),
 };
 
 export type Branch = {

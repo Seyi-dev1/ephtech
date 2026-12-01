@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import boardProduct from "@/assets/images/board-product.jpg";
+import { cloudinaryImage } from "@/lib/cloudinary";
+
+const boardProduct = cloudinaryImage("ephtech/assets/images/board-product");
 import { applications, sectors } from "@/lib/applications";
+import { cloudinaryVideo } from "@/lib/cloudinary";
 import { faqs } from "@/lib/faqs";
 import { confirmedSpecs, formatSpec, pillars, product } from "@/lib/product";
 import {
@@ -10,40 +13,155 @@ import {
   whatsappHref,
 } from "@/lib/whatsapp";
 import BoardMediaCarousel from "@/components/board-media-carousel";
+import MediaCarousel, { type MediaCarouselItem } from "@/components/media-carousel";
 import PageIntro from "@/components/page-intro";
 import QuoteButton from "@/components/quote-button";
 import SystemComponents from "@/components/system-components";
 import { ArrowUpRight, Download, Plus, WhatsApp } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "The Ephtech Board",
+  title: "Olavic Dry Wall and Ceiling System",
   description:
-    "The dry, factory-finished alternative to POP and gypsum. Explore the Ephtech Board system, its components, applications and specification.",
+    "The dry, factory finished alternative to POP and gypsum. Explore the Olavic dry wall and ceiling system, its components, applications and specification.",
   alternates: { canonical: "/board" },
 };
+
+const finishedCeilings: MediaCarouselItem[] = [
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143065/ephtech/media/finish-interiors/video-04.jpg",
+    video: cloudinaryVideo("ephtech/videos/finish-interiors/04"),
+    alt: "Completed cathedral ceiling with a feature cross and concealed lighting.",
+    label: "Cathedral ceiling",
+    kind: "Video",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143062/ephtech/media/finish-interiors/video-03.jpg",
+    video: cloudinaryVideo("ephtech/videos/finish-interiors/03"),
+    alt: "Completed feature ceiling with a cross detail and concealed lighting.",
+    label: "Feature cross ceiling",
+    kind: "Video",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143043/ephtech/media/finish-interiors/43.jpg",
+    alt: "Circular coffered ceiling medallion with concealed lighting.",
+    label: "Coffered ceiling",
+    kind: "Photo",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143046/ephtech/media/finish-interiors/45.jpg",
+    alt: "Ceiling with a gold star feature and a crystal chandelier.",
+    label: "Star feature ceiling",
+    kind: "Photo",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143051/ephtech/media/finish-interiors/47.jpg",
+    alt: "Double-height reception hall with a chandelier and feature ceiling.",
+    label: "Double-height hall",
+    kind: "Photo",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142996/ephtech/media/finish-interiors/20.jpg",
+    alt: "Ceiling with concealed LED lighting and a central pendant.",
+    label: "LED cove ceiling",
+    kind: "Photo",
+  },
+];
+
+const assumptaCaseStudyMedia: MediaCarouselItem[] = [
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143119/ephtech/videos/olavic-install-02-poster.jpg",
+    video: cloudinaryVideo("ephtech/videos/olavic/install-02"),
+    alt: "Ceiling installation in progress, with the metal frame and boards being fixed.",
+    label: "Ceiling installation",
+    kind: "Video",
+  },
+  {
+    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142887/ephtech/media/case-studies/assumpta-cathedral/kitchen-during.jpg",
+    alt: "Kitchen during the fit-out, with marble walls, ceiling coves and open shelving in progress.",
+    label: "Kitchen fit-out",
+    kind: "Photo",
+  },
+];
 
 export default function BoardPage() {
   return (
     <main id="main" className="bg-paper text-ink">
       <PageIntro
         eyebrow="Flagship product"
-        label="The board"
+        label="The system"
         title={
           <>
-            The board,
+            Olavic,
             <br />
             up close.
           </>
         }
-        lede="Ephtech Board is a dry, factory finished board system for ceilings, partitions, wall linings, wet areas and joinery. It replaces wet POP, plasterboard and fragile gypsum with a panel that resists moisture and impact, holds a flat face and arrives ready for paint. Installation is dry: the board is cut, fixed, jointed and painted with no curing downtime, so the space is finished sooner. It is supplied as a complete system with its grid, channels, fasteners and jointing compound, and can be installed by the same team that supplies it."
+        lede="Olavic is the dry wall and ceiling system we supply and install. It replaces wet POP, plasterboard and fragile gypsum with a panel that resists moisture and impact, holds a flat face and arrives ready for paint. Installation is dry: the board is cut, fixed, jointed and painted with no curing downtime, so the space is finished sooner. It comes as a complete system with its grid, channels, fasteners and jointing compound."
         note="Photography is illustrative. Full dimensional schedule is issued with your quotation."
         image={boardProduct}
-        imageAlt="Stack of Ephtech boards showing the factory-finished face."
-        imageNote="Ephtech Board"
+        imageAlt="Stack of Olavic boards showing the factory-finished face."
+        imageNote="Olavic"
       />
 
+      {/* ---------------- walkthrough ---------------- */}
+      <section id="walkthrough" className="section scroll-mt-24">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="order-2 lg:order-1 lg:col-span-7" data-reveal>
+              <span className="eyebrow text-muted">The system, explained</span>
+              <h2 className="h2 mt-5">See how it goes together.</h2>
+              <p className="body-lg mt-6 max-w-xl">
+                A five minute walkthrough of Olavic on site: the metal frame, the board fixing,
+                the jointing and the finished ceiling.
+              </p>
+              <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted">
+                The frame is metal, not timber. The boards are cut, fixed and jointed dry, then
+                painted. There is no wet trade and no curing time before the room can be used.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Link href="/board#specification" className="btn btn-primary">
+                  Full specification
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <QuoteButton
+                  className="link-underline text-[14px] font-medium"
+                  message={WHATSAPP_MESSAGES.system}
+                >
+                  Ask about Olavic
+                  <WhatsApp className="h-3.5 w-3.5" />
+                </QuoteButton>
+              </div>
+            </div>
+
+            <figure className="order-1 lg:order-2 lg:col-span-5" data-reveal>
+              <div className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden border border-line bg-forest sm:max-w-[380px] lg:mr-0 lg:ml-auto">
+                <video controlsList="nodownload"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143111/ephtech/videos/ephtech-board-owner-poster.jpg"
+                  className="h-full w-full object-cover"
+                  aria-label="Olavic walkthrough"
+                >
+                  <source
+                    src={cloudinaryVideo("ephtech/videos/ephtech-board-owner")}
+                    type="video/mp4"
+                  />
+                </video>
+                <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[8px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm sm:text-[9px]">
+                  Walkthrough · 05:01
+                </span>
+              </div>
+              <figcaption className="mono mx-auto mt-3 flex max-w-[340px] items-center gap-4 text-[9px] tracking-[0.14em] uppercase text-muted sm:max-w-[380px] lg:mr-0 lg:ml-auto">
+                <span>Suspended ceiling installation</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------- board + pillars ---------------- */}
-      <section className="section">
+      <section id="performance" className="section scroll-mt-24">
         <div className="shell">
           <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">
@@ -70,7 +188,7 @@ export default function BoardPage() {
                       <h3 className="font-display text-xl font-medium tracking-[-0.025em]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-muted">
+                      <p className="mt-2 max-w-md text-[14px] leading-relaxed text-muted">
                         {pillar.body}
                       </p>
                     </div>
@@ -119,10 +237,9 @@ export default function BoardPage() {
                     alt={application.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    placeholder="blur"
                     className="photo-grade object-cover"
                   />
-                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[8px] tracking-[0.14em] uppercase text-ink">
+                  <span className="mono absolute top-3 left-3 bg-paper/92 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-ink">
                     {application.category}
                   </span>
                 </div>
@@ -131,11 +248,11 @@ export default function BoardPage() {
                     <h3 className="font-display text-2xl font-medium tracking-[-0.03em]">
                       {application.title}
                     </h3>
-                    <span className="mono mt-1 text-[8.5px] tracking-[0.14em] text-muted">
+                    <span className="mono mt-1 text-[10px] tracking-[0.14em] text-muted">
                       {application.index}
                     </span>
                   </div>
-                  <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                  <p className="mt-2 text-[14px] leading-relaxed text-muted">
                     {application.summary}
                   </p>
                 </div>
@@ -144,10 +261,209 @@ export default function BoardPage() {
           </div>
 
           <div className="mt-10 grid gap-3 border-t border-line pt-5 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-8">
-            <span className="mono text-[8.5px] tracking-[0.14em] uppercase text-muted">
+            <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
               Also specified in
             </span>
-            <p className="text-[13px] leading-relaxed text-muted">{sectors.join(" · ")}</p>
+            <p className="text-[14px] leading-relaxed text-muted">{sectors.join(" · ")}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- finished installations ---------------- */}
+      <section id="finished" className="section scroll-mt-24">
+        <div className="shell">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div data-reveal>
+              <span className="eyebrow text-muted">Finished installations</span>
+              <h2 className="h2 mt-4">Completed ceilings, up close.</h2>
+            </div>
+            <p className="body-lg max-w-sm md:text-right" data-reveal>
+              Completed dry ceiling installations from Ephtech projects, with the boards,
+              joints and lighting in place.
+            </p>
+          </div>
+
+          <div className="mt-10" data-reveal>
+            <MediaCarousel
+              items={finishedCeilings}
+              ariaLabel="completed Olavic ceiling installations"
+              countLabel="Completed work"
+              aspect="4/5"
+              showKind
+              loopVideos
+            />
+          </div>
+
+          <div className="mt-8 flex justify-end" data-reveal>
+            <Link href="/projects" className="link-underline text-[14px] font-medium">
+              See more completed work
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- case study ---------------- */}
+      <section id="case-study" className="section scroll-mt-24 border-t border-line">
+        <div className="shell">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7" data-reveal>
+              <span className="eyebrow text-muted">Case study</span>
+              <h2 className="h2 mt-4">Assumpta Catholic Cathedral, Owerri.</h2>
+            </div>
+            <p className="body-lg lg:col-span-5" data-reveal>
+              A completed kitchen fit-out in Olavic for Assumpta Catholic Cathedral, in Owerri,
+              Imo State.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-12 lg:items-stretch" data-reveal>
+            <figure className="lg:col-span-5">
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[380px] overflow-hidden border border-line bg-forest lg:mr-0 lg:ml-auto">
+                <video controlsList="nodownload"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796142889/ephtech/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg"
+                  className="h-full w-full object-cover"
+                  aria-label="Completed kitchen walkthrough"
+                >
+                  <source
+                    src={cloudinaryVideo(
+                      "ephtech/videos/case-studies/assumpta-cathedral/kitchen-walkthrough",
+                    )}
+                    type="video/mp4"
+                  />
+                </video>
+                <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[9px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm">
+                  Walkthrough · 02:09
+                </span>
+              </div>
+              <figcaption className="mono mx-auto mt-3 flex max-w-[380px] items-center justify-between gap-4 text-[9px] tracking-[0.14em] uppercase text-muted lg:mr-0 lg:ml-auto">
+                <span>Kitchen walkthrough</span>
+                <span>Owerri</span>
+              </figcaption>
+            </figure>
+
+            <div className="flex flex-col bg-forest p-6 text-paper sm:p-8 lg:col-span-7 lg:p-10">
+              <div className="flex items-start justify-between gap-4 border-b border-paper/15 pb-4">
+                <div>
+                  <span className="mono text-[10px] tracking-[0.16em] uppercase text-amber/80">
+                    Client
+                  </span>
+                  <p className="mt-2 font-display text-2xl font-medium tracking-[-0.03em]">
+                    Assumpta Catholic Cathedral
+                  </p>
+                  <p className="mono mt-1 text-[10px] tracking-[0.12em] uppercase text-paper/50">
+                    Owerri, Imo State
+                  </p>
+                </div>
+                <span className="mono shrink-0 border border-paper/20 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-paper/60">
+                  Completed
+                </span>
+              </div>
+
+              <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+                <div>
+                  <dt className="mono text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                    Scope
+                  </dt>
+                  <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
+                    Kitchen walls and ceiling, cabinetry and sink area
+                  </dd>
+                </div>
+                <div>
+                  <dt className="mono text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                    Product
+                  </dt>
+                  <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
+                    Olavic dry wall and ceiling system
+                  </dd>
+                </div>
+              </dl>
+
+              <blockquote className="mt-6 border-l-2 border-amber pl-4">
+                <p className="text-[14px] leading-relaxed text-paper/80">
+                  Olavic board was used for the kitchen walls and ceiling, and for the
+                  cabinets. The sink area brings the finishes together.
+                </p>
+                <footer className="mono mt-2 text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                  Project walkthrough
+                </footer>
+              </blockquote>
+
+              <p className="mt-5 text-[13px] leading-relaxed text-paper/60">
+                The completed space pairs the board with gold cabinetry, marble-look wall
+                finishes and linear LED lighting, with the sink area detailed as part of the
+                same scheme.
+              </p>
+
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
+                <QuoteButton className="btn btn-primary" message={WHATSAPP_MESSAGES.general}>
+                  Discuss a similar project
+                  <WhatsApp className="h-4 w-4" />
+                </QuoteButton>
+                <Link
+                  href="#walkthrough"
+                  className="link-underline text-[14px] font-medium text-paper"
+                >
+                  See how it goes together
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-line pt-8" data-reveal>
+            <div className="flex items-center justify-between gap-4">
+              <span className="mono text-[10px] tracking-[0.14em] uppercase text-forest">
+                During
+              </span>
+              <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
+                On site · 0{assumptaCaseStudyMedia.length}
+              </span>
+            </div>
+
+            <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
+              <div className="flex flex-wrap justify-center gap-5 sm:justify-start lg:col-span-8">
+                {assumptaCaseStudyMedia.map((clip) => (
+                  <figure key={clip.label} className="w-full max-w-[300px]">
+                    <div className="relative aspect-[4/5] overflow-hidden border border-line bg-forest">
+                      {clip.video ? (
+                        <video controlsList="nodownload"
+                          controls
+                          playsInline
+                          preload="metadata"
+                          poster={clip.image}
+                          className="h-full w-full object-cover"
+                          aria-label={clip.alt}
+                        >
+                          <source src={clip.video} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <Image
+                          src={clip.image}
+                          alt={clip.alt}
+                          fill
+                          sizes="300px"
+                          className="photo-grade object-cover"
+                        />
+                      )}
+                    </div>
+                    <figcaption className="mono mt-2 text-[9px] tracking-[0.12em] uppercase text-muted">
+                      {clip.label}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+
+              <div className="lg:col-span-4 lg:pt-2">
+                <p className="text-[13px] leading-relaxed text-muted">
+                  On-site media from the ceiling installation and the kitchen fit-out. The
+                  completed walkthrough is above.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -170,7 +486,7 @@ export default function BoardPage() {
               <a
                 href="/ephtech-company-profile.pdf"
                 download
-                className="link-underline mt-6 inline-flex text-[13px] font-medium"
+                className="link-underline mt-6 inline-flex text-[14px] font-medium"
               >
                 Download company profile
                 <Download className="h-3.5 w-3.5" />
@@ -185,7 +501,7 @@ export default function BoardPage() {
                     className="flex items-baseline justify-between gap-6 border-b border-line py-5"
                     data-reveal
                   >
-                    <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
+                    <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                       {spec.label}
                     </span>
                     <span className="font-display text-xl font-medium tracking-[-0.02em]">
@@ -194,7 +510,7 @@ export default function BoardPage() {
                   </div>
                 ))}
                 <div className="flex items-baseline justify-between gap-6 border-b border-line py-5" data-reveal>
-                  <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
+                  <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
                     Category
                   </span>
                   <span className="max-w-[60%] text-right font-display text-xl font-medium tracking-[-0.02em]">
@@ -202,7 +518,7 @@ export default function BoardPage() {
                   </span>
                 </div>
               </div>
-              <p className="mono mt-5 text-[8.5px] leading-relaxed tracking-[0.12em] uppercase text-muted">
+              <p className="mono mt-5 text-[10px] leading-relaxed tracking-[0.12em] uppercase text-muted">
                 Panel dimensions and thickness are confirmed in writing before dispatch.
               </p>
             </div>
@@ -232,7 +548,7 @@ export default function BoardPage() {
                 </details>
               ))}
               <div className="border-t border-line pt-5">
-                <Link href="/contact" className="link-underline text-[13px] font-medium">
+                <Link href="/contact" className="link-underline text-[14px] font-medium">
                   Ask something else
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
