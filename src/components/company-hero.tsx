@@ -17,7 +17,7 @@ export default function CompanyHero() {
           alt=""
           fill
           priority
-          sizes="100vw"
+          sizes="(max-width: 640px) 300vw, (max-width: 1023px) 180vw, 100vw"
           className="hero-image__poster"
         />
         <video controlsList="nodownload"
@@ -26,11 +26,14 @@ export default function CompanyHero() {
           muted
           loop
           playsInline
-          preload="auto"
-          poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143107/ephtech/videos/company-hero-poster.jpg"
+          preload="metadata"
+          poster={cloudinaryImage("ephtech/videos/company-hero-poster", "jpg", 1600)}
           aria-hidden="true"
         >
-          <source src={cloudinaryVideo("ephtech/videos/company-hero")} type="video/mp4" />
+          <source
+            src={cloudinaryVideo("ephtech/videos/company-hero", "q_auto:eco,w_1280,f_auto")}
+            type="video/mp4"
+          />
         </video>
       </div>
       <div className="hero-image__wash" aria-hidden="true" />
@@ -50,7 +53,7 @@ export default function CompanyHero() {
               >
                 Ephtech International Limited · RC 1216055
               </span>
-              <h1 className="hero-image__title">
+              <h1 className="hero-image__title" aria-label="Success through Excellence">
                 <span className="hero-image__line">
                   <span data-hero-line>Success</span>
                 </span>
@@ -61,7 +64,7 @@ export default function CompanyHero() {
                 </span>
               </h1>
 
-              <p data-hero-fade className="hero-image__lede mt-6">
+              <p className="hero-image__lede mt-6">
                 Ephtech International Ltd plans, builds, finishes, supplies materials and
                 develops property across Nigeria for lasting value.
               </p>

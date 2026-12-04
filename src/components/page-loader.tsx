@@ -74,7 +74,7 @@ export default function PageLoader() {
 
       tl.to(
         root,
-        { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
+        { yPercent: -100, duration: 0.7, ease: "power4.inOut" },
         0,
       );
       tl.to(mark, { opacity: 0, duration: 0.2, ease: "power1.out" }, 0);
@@ -93,22 +93,23 @@ export default function PageLoader() {
       timelines.push(timeline);
 
       if (chars.length) {
-        timeline.set(chars, { opacity: 1 }, 0.05);
+        timeline.set(chars, { opacity: 1 }, 0);
         timeline.to(
           chars,
           {
             yPercent: 0,
             opacity: 1,
-            duration: 1,
-            stagger: 0.065,
+            duration: 0.45,
+            stagger: 0.02,
             ease: "power3.out",
           },
-          0.05,
+          0,
         );
       }
 
       if (countWrap) {
-        timeline.to(countWrap, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.32);
+        // Hold the counter until the wordmark has fully landed.
+        timeline.to(countWrap, { autoAlpha: 1, y: 0, duration: 0.2, ease: "power2.out" }, 0.6);
 
         const counter = { value: 0 };
         const firstDigit = countTrack?.firstElementChild as HTMLElement | null;
@@ -119,8 +120,8 @@ export default function PageLoader() {
           counter,
           {
             value: 100,
-            duration: 3.35,
-            ease: "power2.inOut",
+            duration: 3.2,
+            ease: "power1.inOut",
             onUpdate: () => {
               const value = Math.min(100, Math.round(counter.value));
               if (countTrack) {
@@ -128,11 +129,11 @@ export default function PageLoader() {
               }
             },
           },
-          0.35,
+          0.64,
         );
       }
 
-      timeline.call(liftCurtain, undefined, 3.95);
+      timeline.call(liftCurtain, undefined, 3.9);
     };
 
     const fonts = document.fonts?.ready ?? Promise.resolve();

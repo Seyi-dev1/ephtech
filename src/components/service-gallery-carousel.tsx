@@ -4,6 +4,7 @@ import Image, { type StaticImageData } from "next/image";
 import {
   useEffect,
   useRef,
+  useState,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 
@@ -20,8 +21,28 @@ type Props = {
   speed?: number;
 };
 
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-3 w-3 translate-x-px">
+      <path d="M8 5.14v13.72L19 12 8 5.14Z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-3 w-3">
+      <path d="M7 5h4v14H7V5Zm6 0h4v14h-4V5Z" />
+    </svg>
+  );
+}
+
 export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.65 }: Props) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const offsetRef = useRef(0);
   const groupWidthRef = useRef(1);
   const pointerDownRef = useRef(false);
@@ -46,6 +67,18 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
   };
 
   useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "200px" },
+    );
+    observer.observe(wrapper);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     const track = trackRef.current;
     if (!track) return;
 
@@ -58,14 +91,14 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
     resizeObserver.observe(track);
 
     let frame = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const tick = () => {
       if (
         !pointerDownRef.current &&
         !draggingRef.current &&
         !videoPlayingRef.current &&
-        !reduced.matches
+        !paused &&
+        !reduced
       ) {
         offsetRef.current -= speed;
         wrapOffset();
@@ -79,7 +112,15 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
     };
-  }, [copies, speed]);
+  }, [copies, speed, paused, reduced, inView]);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     pointerDownRef.current = true;
@@ -121,9 +162,20 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
 
   return (
     <div
+      ref={wrapperRef}
       className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-y border-line bg-paper-2 py-4"
       aria-label={`${serviceTitle} gallery`}
     >
+      {!reduced ? (
+        <button
+          type="button"
+          onClick={() => setPaused((current) => !current)}
+          aria-label={paused ? `Play ${serviceTitle} gallery` : `Pause ${serviceTitle} gallery`}
+          className="absolute right-4 bottom-4 z-20 flex h-10 w-10 items-center justify-center border border-paper/30 bg-forest/80 text-paper backdrop-blur-sm transition-colors hover:border-amber hover:bg-forest"
+        >
+          {paused ? <PlayIcon /> : <PauseIcon />}
+        </button>
+      ) : null}
       <div
         ref={trackRef}
         className="service-gallery-track flex w-max cursor-grab touch-pan-y gap-3 select-none active:cursor-grabbing sm:gap-4"
@@ -165,7 +217,7 @@ export default function ServiceGalleryCarousel({ items, serviceTitle, speed = 0.
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="(max-width: 640px) 240px, 384px"
+                sizes="(max-width: 640px) 280px, 480px"
                 placeholder={typeof item.image === "string" ? "empty" : "blur"}
                 draggable={false}
                 className="pointer-events-none photo-grade object-cover"

@@ -132,9 +132,83 @@ projects when the client supplies suitable horizontal footage.
     hosted `ephtech/videos/olavic/install-02`), used in the case study carousel.
   - Kitchen during photo copied from `~/Desktop/cathedral2.jpeg` to
     `public/media/case-studies/assumpta-cathedral/kitchen-during.jpg`.
-- Usage: the `/board` case study section and the `/services/interior-finishing`
-  teaser.
+- Usage: the `/board` case study section, the `/services/interior-finishing`
+  teaser, and the full case study at `/projects/assumpta-cathedral-kitchen`.
 - The walkthrough records the owner saying Olavic board was used for the kitchen
   walls and ceiling, and for the cabinets, with the sink area finished as part of
   the scheme.
 - Permission granted to use the client name, location and footage.
+
+## Teaching on site (client-supplied)
+
+- Source: `~/Desktop/students/` — three WhatsApp clips from a site visit with
+  Engr. Ephraim and students.
+- Clip 1 — `WhatsApp Video 2026-12-01 at 23.59.22.mp4` (0:39, 576 × 1024
+  portrait, with audio). Uploaded to Cloudinary as
+  `ephtech/videos/students/setting-out`.
+- Clip 2 — `WhatsApp Video 2026-12-01 at 23.59.31.mp4` (0:48, 576 × 1024
+  portrait, with audio). Uploaded as `ephtech/videos/students/reading-drawings`.
+- Clip 3 — `WhatsApp Video 2026-12-01 at 23.59.38.mp4` (0:35, 576 × 1024
+  portrait, with audio). Uploaded as `ephtech/videos/students/structure-walk`.
+- Poster frames extracted from each clip and uploaded as
+  `ephtech/videos/students/<clip>-poster`.
+- Usage: the “Teaching on site” carousel on `/about`.
+- Clips 1 and 2 record the same plan-reading moment from different angles;
+  clip 3 records the structure walk. They are not a series.
+- Permission to publish the students’ faces must be confirmed with the
+  institution and, where applicable, parents or guardians before launch.
+
+## Finishings additions (December 2026, client-supplied)
+
+- Source folder: `~/Desktop/finishings/`.
+- `WhatsApp Video 2026-12-01 at 21.45.56.mp4` (0:17, 352 × 624 portrait,
+  with audio). Uploaded to Cloudinary as
+  `ephtech/videos/finishings/ornate-ceiling-detail`; poster frame uploaded as
+  `ephtech/assets/images/finishings/ornate-ceiling-detail`.
+- `WhatsApp Video 2026-12-02 at 00.05.44.mp4` (0:55, 576 × 1024 portrait,
+  with audio). Uploaded to Cloudinary as
+  `ephtech/videos/finishings/furnished-home-tour`; poster frame uploaded as
+  `ephtech/assets/images/finishings/furnished-home-tour`.
+- Usage: the homepage “Selected work” carousel. Both clips play only on
+  request.
+- The ceiling clip is low-resolution (352 × 624); keep it in the carousel card
+  rather than using it as a full-width feature.
+- Confirm project permissions before public launch.
+
+## Building rescue — Obike Ngor Okpuala (client-supplied)
+
+- Source folder: `~/Desktop/rescue-mission/`.
+- Cloudinary video IDs under `ephtech/videos/rescue-mission/`:
+  - `slab-pour` — `WhatsApp Video 2026-12-01 at 23.37.36.mp4` (0:18,
+    1024 × 576 landscape). Concrete placed and levelled on the new slab.
+  - `structural-inspection` — `WhatsApp Video 2026-12-01 at 23.43.45.mp4`
+    (1:19, 576 × 1024 portrait). Underside of the existing slab, showing
+    props, exposed reinforcement and defective concrete.
+  - `ground-compaction` — `WhatsApp Video 2026-12-01 at 23.37.46.mp4`
+    (0:27, 576 × 1024 portrait). Plate compactor on the laterite formation.
+  - `site-prep` — `WhatsApp Video 2026-12-01 at 23.37.41.mp4` (0:23,
+    576 × 1024 portrait). Damp-proof membrane and reinforcement laid over the
+    formation.
+- Poster frames uploaded as
+  `ephtech/assets/images/rescue-mission/<clip>`.
+- Usage: the “Recent activity” section on
+  `/services/design-and-building-projects`. The section is deliberately framed
+  as field notes from an ongoing project, not a completed case study. Clips
+  play only on request.
+- Confirm project permissions before public launch.
+
+## Crown Prince Estate, Orji — Obikaonu family (client-supplied)
+
+- Source folder: `~/Desktop/obikaonu/`.
+- Cloudinary video IDs under `ephtech/videos/obikaonu-estate/`:
+  - `site-setting-out` — `WhatsApp Video 2026-12-01 at 23.45.22.mp4` (0:14,
+    1024 × 576 landscape). The cleared plot and setting-out lines.
+  - `groundworks` — `WhatsApp Video 2026-12-01 at 23.46.22.mp4` (0:31,
+    1024 × 576 landscape). The site team setting out and beginning the
+    groundworks.
+- Poster frames uploaded as
+  `ephtech/assets/images/obikaonu-estate/<clip>`.
+- Usage: the “Recent activity” section on
+  `/services/design-and-building-projects`, as field notes for a new family
+  home in progress. Clips play only on request.
+- Confirm project permissions before public launch.

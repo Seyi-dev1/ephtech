@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: ephtech
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./out
+    domains:
+      # Canonical apex domain. Render automatically adds www and redirects it here.
+      - ephtechinternational.com
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://ephtechinternational.com
+    routes:
+      - type: redirect
+        source: /services/ceiling-and-wall-systems
+        destination: /services/interior-finishing
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN

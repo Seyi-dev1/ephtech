@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { branches } from "@/lib/data";
 import { companyServices, companyStats } from "@/lib/company";
+import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
+import MediaCarousel, { type MediaCarouselItem } from "@/components/media-carousel";
 import NigeriaMap from "@/components/nigeria-map";
 import PageIntro from "@/components/page-intro";
 import ProjectCarousel from "@/components/project-carousel";
@@ -134,6 +136,30 @@ const aboutProjects = [
   },
 ];
 
+const teachingOnSite: MediaCarouselItem[] = [
+  {
+    image: cloudinaryImage("ephtech/videos/students/setting-out-poster"),
+    video: cloudinaryVideo("ephtech/videos/students/setting-out"),
+    alt: "Engr. Ephraim pointing out details on a drawing to a group of students on site.",
+    label: "Site briefing",
+    kind: "Video",
+  },
+  {
+    image: cloudinaryImage("ephtech/videos/students/reading-drawings-poster"),
+    video: cloudinaryVideo("ephtech/videos/students/reading-drawings"),
+    alt: "Close-up of a drawing being explained to students on site.",
+    label: "The drawings",
+    kind: "Video",
+  },
+  {
+    image: cloudinaryImage("ephtech/videos/students/structure-walk-poster"),
+    video: cloudinaryVideo("ephtech/videos/students/structure-walk"),
+    alt: "Students walking the structure of a building under construction with Engr. Ephraim.",
+    label: "The structure",
+    kind: "Video",
+  },
+];
+
 export default function AboutPage() {
   return (
     <main id="main" className="bg-paper text-ink">
@@ -232,6 +258,38 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section border-y border-line">
+        <div className="shell">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7" data-reveal>
+              <span className="eyebrow text-muted">Teaching on site</span>
+              <h2 className="h2 mt-4">The standard is passed on.</h2>
+            </div>
+            <p className="body-lg lg:col-span-5" data-reveal>
+              Engr. Ephraim, chairman of Ephtech International, takes students through the
+              drawings and the structure on site — the same standard the company builds to.
+            </p>
+          </div>
+        </div>
+
+        <div className="shell mt-10" data-reveal>
+          <MediaCarousel
+            items={teachingOnSite}
+            ariaLabel="Engr. Ephraim teaching students on site"
+            countLabel="On site"
+            aspect="9/16"
+            showKind
+            cardWidth="w-[86%] sm:w-[52%] lg:w-[33%]"
+          />
+        </div>
+
+        <div className="shell mt-4">
+          <p className="mono text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
+            Field footage from a site visit with Engr. Ephraim and students.
+          </p>
         </div>
       </section>
 

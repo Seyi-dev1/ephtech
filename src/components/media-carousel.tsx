@@ -19,6 +19,11 @@ type Props = {
   aspect?: "9/16" | "4/5";
   showKind?: boolean;
   loopVideos?: boolean;
+  /**
+   * Card width classes. Override when a page needs larger media on small
+   * screens; the default keeps the existing gallery proportions.
+   */
+  cardWidth?: string;
 };
 
 export default function MediaCarousel({
@@ -28,6 +33,7 @@ export default function MediaCarousel({
   aspect = "9/16",
   showKind = false,
   loopVideos = false,
+  cardWidth = "w-[74%] sm:w-[42%] lg:w-[30%]",
 }: Props) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -96,7 +102,7 @@ export default function MediaCarousel({
         {items.map((item) => (
           <figure
             key={`${item.label}-${item.image}`}
-            className="w-[74%] shrink-0 snap-start sm:w-[42%] lg:w-[30%]"
+            className={`shrink-0 snap-start ${cardWidth}`}
           >
             <div
               className={`relative overflow-hidden border border-line bg-forest ${
@@ -107,7 +113,7 @@ export default function MediaCarousel({
                 <video controlsList="nodownload"
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster={item.image}
                   loop={loopVideos}
                   className="h-full w-full object-cover"

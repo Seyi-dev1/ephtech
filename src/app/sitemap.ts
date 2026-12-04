@@ -1,4 +1,7 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
+import { caseStudies } from "@/lib/case-studies";
 import { companyServices } from "@/lib/company";
 import { siteUrl } from "@/lib/site";
 
@@ -16,6 +19,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/board", priority: 0.7, changeFrequency: "monthly" },
     ...companyServices.map((service) => ({
       path: `/services/${service.slug}`,
+      priority: 0.7,
+      changeFrequency: "monthly" as const,
+    })),
+    ...caseStudies.map((study) => ({
+      path: `/projects/${study.slug}`,
       priority: 0.7,
       changeFrequency: "monthly" as const,
     })),

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { branches } from "@/lib/data";
-import { cloudinaryVideo } from "@/lib/cloudinary";
+import { assumptaCathedral, caseStudyHref } from "@/lib/case-studies";
+import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
 import { companyServices } from "@/lib/company";
-import { selectedWork } from "@/lib/selected-work";
+import { homeSelectedWork } from "@/lib/selected-work";
 import { siteUrl } from "@/lib/site";
 import { WHATSAPP_DISPLAY, WHATSAPP_MESSAGES, whatsappHref } from "@/lib/whatsapp";
 import CompanyHero from "@/components/company-hero";
@@ -117,37 +118,37 @@ const boardUses = [
 
 const olavicInstallation = [
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143117/ephtech/videos/olavic-install-01-poster.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-01-poster", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/olavic/install-01"),
     alt: "Olavic ceiling board fixed to a metal frame on site.",
     label: "Ceiling grid and board",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143119/ephtech/videos/olavic-install-02-poster.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-02-poster", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/olavic/install-02"),
     alt: "Olavic board being fixed to ceiling tracks on site.",
     label: "Board fixing on site",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143121/ephtech/videos/olavic-install-03-poster.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-03-poster", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/olavic/install-03"),
     alt: "Installer fixing the Olavic ceiling grid to the roof structure.",
     label: "Suspended ceiling build",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143122/ephtech/videos/olavic-install-04-poster.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-04-poster", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/olavic/install-04"),
     alt: "Olavic ceiling boards fixed in a stepped layout on site.",
     label: "Stepped ceiling boards",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143124/ephtech/videos/olavic-install-05-poster.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-05-poster", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/olavic/install-05"),
     alt: "Olavic wall board fixed against an exposed roof structure.",
     label: "Wall board fixing",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143135/ephtech/videos/olavic-install-06.jpg",
+    image: cloudinaryImage("ephtech/videos/olavic-install-06", "jpg", 600),
     alt: "Olavic metal ceiling grid fixed and ready for boards.",
     label: "Ceiling grid set-out",
   },
@@ -203,10 +204,12 @@ export default function Home() {
                 key={service.slug}
                 href={`/services/${service.slug}`}
                 className={`group relative block overflow-hidden bg-forest ${
-                  index === companyServices.length - 1 ? "lg:col-start-2" : ""
+                  index === companyServices.length - 1
+                    ? "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.5rem)] lg:col-span-1 lg:col-start-2 lg:mx-0 lg:w-auto"
+                    : ""
                 }`}
               >
-                <div className="media relative aspect-square lg:aspect-[16/11]">
+                <div className="media relative aspect-[4/3] lg:aspect-[16/11]">
                   <Image
                     src={service.image}
                     alt={service.alt}
@@ -267,10 +270,20 @@ export default function Home() {
         </div>
 
         <div className="mt-10" data-reveal>
-          <ServiceGalleryCarousel items={selectedWork} serviceTitle="Selected work" speed={0.55} />
+          <ServiceGalleryCarousel items={homeSelectedWork} serviceTitle="Selected work" speed={0.55} />
         </div>
 
-        <div className="shell mt-8 flex justify-end" data-reveal>
+        <div
+          className="shell mt-8 flex flex-wrap items-center justify-between gap-4"
+          data-reveal
+        >
+          <Link
+            href={caseStudyHref(assumptaCathedral)}
+            className="link-underline text-[14px] font-medium"
+          >
+            Featured case study
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
           <Link href="/projects" className="link-underline text-[14px] font-medium">
             See the work
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -318,16 +331,17 @@ export default function Home() {
 
               <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-line pt-7 sm:grid-cols-2">
                 {boardAdvantages.map((advantage) => (
-                  <div key={advantage.lead} className="flex gap-3">
-                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-green" />
-                    <div>
-                      <dt className="font-display text-[16px] font-medium tracking-[-0.01em]">
-                        {advantage.lead}
-                      </dt>
-                      <dd className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                        {advantage.body}
-                      </dd>
-                    </div>
+                  <div
+                    key={advantage.lead}
+                    className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5"
+                  >
+                    <Check className="row-span-2 mt-1 h-3.5 w-3.5 shrink-0 text-green" />
+                    <dt className="font-display text-[16px] font-medium tracking-[-0.01em]">
+                      {advantage.lead}
+                    </dt>
+                    <dd className="text-[13px] leading-relaxed text-muted">
+                      {advantage.body}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -336,7 +350,7 @@ export default function Home() {
                 {boardUses.join(" · ")}
               </p>
 
-              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
                 <Link href="/board" className="btn btn-primary">
                   Explore Olavic
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -353,8 +367,8 @@ export default function Home() {
                 <video controlsList="nodownload"
                   controls
                   playsInline
-                  preload="metadata"
-                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143111/ephtech/videos/ephtech-board-owner-poster.jpg"
+                  preload="none"
+                  poster={cloudinaryImage("ephtech/videos/ephtech-board-owner-poster", "jpg", 640)}
                   className="h-full w-full object-cover"
                   aria-label="Olavic walkthrough"
                 >
@@ -589,7 +603,7 @@ export default function Home() {
           <div className="grid gap-8 bg-amber p-6 text-forest sm:p-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-8" data-reveal>
               <span className="eyebrow text-forest/55">Next step</span>
-              <h2 className="h2 mt-4">
+              <h2 className="h2 mt-4" aria-label="Tell us what you're building.">
                 Tell us what
                 <br />
                 you&apos;re building.

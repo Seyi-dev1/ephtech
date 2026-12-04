@@ -13,6 +13,7 @@ export default function PageIntro({
   imageAlt,
   imageNote,
   carousel,
+  carouselAspect = "aspect-[4/3]",
   aside,
 }: {
   eyebrow: string;
@@ -24,6 +25,7 @@ export default function PageIntro({
   imageAlt?: string;
   imageNote?: string;
   carousel?: IntroCarouselItem[];
+  carouselAspect?: string;
   aside?: ReactNode;
 }) {
   const hasMedia = Boolean(carousel?.length || image || aside);
@@ -63,7 +65,7 @@ export default function PageIntro({
               className="lg:col-span-5 lg:flex lg:h-full lg:min-h-[380px] lg:flex-col"
               data-reveal
             >
-              <div className="relative aspect-[4/3] lg:aspect-auto lg:flex-1">
+              <div className={`relative ${carouselAspect} lg:aspect-auto lg:flex-1`}>
                 <IntroCarousel items={carousel} />
               </div>
             </div>

@@ -156,7 +156,7 @@ export default function Header() {
             href={whatsappHref(WHATSAPP_MESSAGES.quote)}
             target="_blank"
             rel="noopener noreferrer"
-            className="nav-quote hidden items-center justify-center md:flex"
+            className="nav-quote hidden items-center justify-center lg:flex"
             aria-label="Request a quote on WhatsApp"
           >
             <WhatsApp className="h-4 w-4" />

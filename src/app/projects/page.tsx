@@ -7,7 +7,8 @@ const serviceRoad = cloudinaryImage("ephtech/assets/images/service-road");
 const workBuild = cloudinaryImage("ephtech/assets/images/work-build");
 const workInterior = cloudinaryImage("ephtech/assets/images/work-interior");
 const workRealEstate = cloudinaryImage("ephtech/assets/images/work-real-estate");
-import { selectedWork } from "@/lib/selected-work";
+import { assumptaCathedral, caseStudyHref } from "@/lib/case-studies";
+import { homeSelectedWork, selectedWork } from "@/lib/selected-work";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import PageIntro from "@/components/page-intro";
 import QuoteButton from "@/components/quote-button";
@@ -21,53 +22,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects" },
 };
 
-const projectIntroMedia = [
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143079/ephtech/media/selected-work/01.jpg",
-    alt: "Completed brick duplex with a gated frontage.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142962/ephtech/media/finish-interiors/04.jpg",
-    alt: "Completed office interior with a suspended ceiling and wall panels.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143084/ephtech/media/selected-work/03.jpg",
-    alt: "Completed white residential building with a gated frontage.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142992/ephtech/media/finish-interiors/18.jpg",
-    alt: "Staircase with a panelled wall and concealed lighting.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142899/ephtech/media/design-build/05.jpg",
-    alt: "Completed two storey building with balconies.",
-    note: "Client site",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142990/ephtech/media/finish-interiors/17.jpg",
-    alt: "Cathedral ceiling with a feature cross.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143007/ephtech/media/finish-interiors/25.jpg",
-    alt: "Double-height stair hall with a winding staircase and chandelier.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143100/ephtech/media/selected-work/11.jpg",
-    alt: "Completed courtyard with a patterned painted floor.",
-    note: "Completed work",
-  },
-  {
-    src: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142930/ephtech/media/design-build/18.jpg",
-    alt: "New house under construction with scaffolding and a completed roof.",
-    note: "Client site",
-  },
-];
+const projectIntroMedia = homeSelectedWork.map((item) => ({
+  src: typeof item.image === "string" ? item.image : item.image.src,
+  alt: item.alt,
+  note: item.note,
+  video: item.video,
+}));
 
 const projectTypes = [
   {
@@ -146,6 +106,7 @@ export default function ProjectsPage() {
         }
         lede="Ephtech International works on new buildings, interior fit outs, ceilings and partitions, staircases and joinery, roads and external works, property development and landscaping. Some projects start with a bare site. Others begin with a single room, a drawing or a material schedule. The same company can carry the brief, the build, the finish and the supply, with teams working from Lagos, Owerri and Aba. Client media is labelled throughout, and stock imagery is marked illustrative."
         carousel={projectIntroMedia}
+        carouselAspect="aspect-[4/5] sm:aspect-[4/3]"
       />
 
       {/* ---------------- project types ---------------- */}
@@ -238,12 +199,63 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      {/* ---------------- featured project ---------------- */}
+      <section className="section border-t border-line">
+        <div className="shell">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7" data-reveal>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="eyebrow text-muted">02 / Featured project</span>
+                <span className="mono border border-line px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-muted">
+                  {assumptaCathedral.status}
+                </span>
+              </div>
+              <h2 className="h2 mt-4">{assumptaCathedral.title}.</h2>
+            </div>
+            <p className="body-lg lg:col-span-5" data-reveal>
+              {assumptaCathedral.summary}
+            </p>
+          </div>
+
+          <Link
+            href={caseStudyHref(assumptaCathedral)}
+            className="group mt-10 grid gap-6 border border-line bg-paper-2 p-4 sm:p-6 lg:grid-cols-12 lg:items-center"
+            data-reveal
+          >
+            <div className="media relative aspect-[4/5] overflow-hidden lg:col-span-4">
+              <Image
+                src={assumptaCathedral.walkthrough.image}
+                alt={assumptaCathedral.walkthrough.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="photo-grade object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div className="lg:col-span-8">
+              <p className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
+                {assumptaCathedral.location} · {assumptaCathedral.product}
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.03em]">
+                {assumptaCathedral.scope}
+              </h3>
+              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-muted">
+                {assumptaCathedral.walkthroughNote}
+              </p>
+              <span className="link-underline mt-4 inline-flex items-center gap-2 text-[14px] font-medium">
+                Read the case study
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
       {/* ---------------- selected work carousel ---------------- */}
       <section className="section border-y border-line bg-paper-2">
         <div className="shell">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div data-reveal>
-              <span className="eyebrow text-muted">02 / Selected work</span>
+              <span className="eyebrow text-muted">03 / Selected work</span>
               <h2 className="h2 mt-4">The work, in motion.</h2>
             </div>
             <p className="body-lg max-w-sm md:text-right" data-reveal>
@@ -263,7 +275,7 @@ export default function ProjectsPage() {
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7" data-reveal>
-              <span className="eyebrow text-amber/80">03 / How a project runs</span>
+              <span className="eyebrow text-amber/80">04 / How a project runs</span>
               <h2 className="h2 mt-4 text-paper">From first brief to handover.</h2>
             </div>
             <p className="body-lg lg:col-span-5 text-paper/55" data-reveal>

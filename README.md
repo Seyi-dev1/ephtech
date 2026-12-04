@@ -16,10 +16,23 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+Production builds are static exports:
+
 ```bash
 npm run build
-npm run start
+npm run preview
 ```
+
+## Deploy
+
+The site deploys to Render as a static site, configured by `render.yaml`:
+
+- Build command: `npm install && npm run build`
+- Publish directory: `out`
+- Canonical URL: `https://ephtechinternational.com` (apex; `www` redirects to it)
+- `NEXT_PUBLIC_SITE_URL` is baked into metadata and `sitemap.xml` at build time.
+- DNS is managed in Cloudflare: point the apex and `www` CNAMEs at the Render
+  service (DNS only until Render issues the certificate), then optionally proxy.
 
 ## Stack
 

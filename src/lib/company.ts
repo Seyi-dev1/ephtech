@@ -1,4 +1,5 @@
 import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
+import { assumptaCathedral, type CaseStudy } from "@/lib/case-studies";
 
 const boardProduct = cloudinaryImage("ephtech/assets/images/board-product");
 const panelInstall = cloudinaryImage("ephtech/assets/images/panel-install");
@@ -43,18 +44,7 @@ export type CompanyService = {
   gallery: ServiceGalleryItem[];
   capabilities: string[];
   outcomes: string[];
-  caseStudy?: {
-    title: string;
-    summary: string;
-    location: string;
-    scope: string;
-    product: string;
-    highlights: string[];
-    video: string;
-    poster: string;
-    alt: string;
-    href: string;
-  };
+  caseStudy?: CaseStudy;
 };
 
 export const companyServices: CompanyService[] = [
@@ -569,26 +559,7 @@ export const companyServices: CompanyService[] = [
       "Dry installation with no curing downtime",
       "A clean, coordinated handover",
     ],
-    caseStudy: {
-      title: "Assumpta Catholic Cathedral, Owerri",
-      summary:
-        "A completed kitchen fit-out in Olavic for Assumpta Catholic Cathedral, in Owerri, Imo State.",
-      location: "Owerri, Imo State",
-      scope: "Kitchen walls and ceiling, cabinetry and sink area",
-      product: "Olavic dry wall and ceiling system",
-      highlights: [
-        "Olavic board for the kitchen walls and ceiling",
-        "Cabinetry built with Olavic board",
-        "Gold cabinetry, marble-look finishes and linear LED lighting",
-        "Sink area detailed as part of the scheme",
-      ],
-      video: cloudinaryVideo(
-        "ephtech/videos/case-studies/assumpta-cathedral/kitchen-walkthrough",
-      ),
-      poster: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142889/ephtech/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg",
-      alt: "Completed kitchen walkthrough with gold cabinetry and marble finishes.",
-      href: "/board#case-study",
-    },
+    caseStudy: assumptaCathedral,
   },
   {
     slug: "road-construction",

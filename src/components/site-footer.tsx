@@ -87,7 +87,7 @@ export default function SiteFooter() {
               ].map((branch) => (
                 <li key={branch.city} className="flex items-baseline justify-between gap-3">
                   <span>{branch.city}</span>
-                  <span className="mono text-[9px] tracking-[0.12em] uppercase text-paper/40">
+                  <span className="mono text-[10px] tracking-[0.12em] uppercase text-paper/65">
                     {branch.region}
                   </span>
                 </li>

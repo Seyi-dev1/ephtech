@@ -24,7 +24,7 @@ Status values:
 | Email ephtechinternational@yahoo.com | PDF p3 | Verified | Footer, menu, legal pages |
 | Email ephraimin2008@yahoo.com | PDF p3 | Not published | Decide before launch |
 | Opening hours | None | Removed | Previously `Mon–Sat 8:00–18:00` |
-| Website `ephtech.ng` | Not in PDF | Unconfirmed | `metadataBase` and JSON-LD fallback; set `NEXT_PUBLIC_SITE_URL` to the live domain |
+| Website `ephtechinternational.com` | Not in PDF | Registered (Cloudflare); deployment pending | `metadataBase` and JSON-LD fallback; set `NEXT_PUBLIC_SITE_URL` to the live domain |
 | Six service divisions | PDF p2–p3 | Verified | Services section |
 | Lagos = South-West; Owerri/Aba = South-East | PDF p3 | Verified | Trust band, contact |
 
@@ -56,6 +56,8 @@ Status values:
 | Alt text "during an Ephtech installation" | Pexels stock credits | Removed | Replaced with neutral descriptions |
 | Named projects (Lekki Residence, etc.) | None | Removed | Not on the current homepage |
 | Client logos / testimonials | None | Not published | Only when real |
+| Rescue of a poorly constructed building at Obike Ngor Okpuala, Imo State | Owner brief + site footage, 4 Dec 2026 | Verified | Recent activity on `/services/design-and-building-projects` |
+| New family home for the Obikaonu family at Crown Prince Estate, Orji, Imo State | Owner brief + site footage, 4 Dec 2026 | Verified | Recent activity on `/services/design-and-building-projects` |
 
 ## Before launch
 
@@ -64,7 +66,8 @@ Status values:
 2. Obtain fire and moisture test data before publishing fire or absorption
    ratings.
 3. Confirm opening hours and the contact email policy.
-4. Confirm whether `ephtech.ng` is registered and live.
+4. Confirm that `ephtechinternational.com` resolves and the Render certificate is
+   issued before launch.
 5. Replace illustrative photography with real project photography, or keep the
    illustrative label visible.
 6. Confirm delivery zones and lead times per branch before publishing them.

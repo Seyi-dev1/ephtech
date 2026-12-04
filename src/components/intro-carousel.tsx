@@ -8,6 +8,7 @@ export type IntroCarouselItem = {
   src: string;
   alt: string;
   note?: string;
+  video?: string;
 };
 
 function PlayIcon() {
@@ -86,14 +87,28 @@ export default function IntroCarousel({
           }`}
           aria-hidden={index !== active}
         >
-          <Image
-            src={item.src}
-            alt={item.alt}
-            fill
-            priority={index === 0}
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            className="photo-grade object-cover"
-          />
+          {index === active && item.video && !reduced ? (
+            <video
+              src={item.video}
+              poster={item.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={item.alt}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={item.src}
+              alt={item.alt}
+              fill
+              priority={index === 0}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              className="photo-grade object-cover"
+            />
+          )}
         </div>
       ))}
 
@@ -132,26 +147,48 @@ export default function IntroCarousel({
             </button>
           ) : null}
 
-          <div className="flex items-center gap-1.5">
-            {items.map((item, index) => (
-              <button
-                key={`dot-${item.src}-${index}`}
-                type="button"
-                onClick={() => setActive(index)}
-                aria-label={`Show image ${index + 1} of ${items.length}`}
-                aria-current={active === index ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  active === index ? "w-5 bg-amber" : "w-1.5 bg-paper/45 hover:bg-paper/80"
-                }`}
+          {items.length <= 8 ? (
+            <div className="flex items-center gap-1.5">
+              {items.map((item, index) => (
+                <button
+                  key={`dot-${item.src}-${index}`}
+                  type="button"
+                  onClick={() => setActive(index)}
+                  aria-label={`Show item ${index + 1} of ${items.length}`}
+                  aria-current={active === index ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    active === index ? "w-5 bg-amber" : "w-1.5 bg-paper/45 hover:bg-paper/80"
+                  }`}
+                />
+              ))}
+            </div>
+          ) : (
+            <div
+              className="h-1 w-14 overflow-hidden rounded-full bg-paper/25"
+              aria-hidden="true"
+            >
+              <div
+                className="h-full rounded-full bg-amber transition-[width] duration-500"
+                style={{ width: `${((active + 1) / items.length) * 100}%` }}
               />
-            ))}
-          </div>
+            </div>
+          )}
 
+          {items.length > 8 ? (
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-paper/30 bg-forest/35 text-paper backdrop-blur-sm transition-colors hover:border-paper hover:bg-paper hover:text-forest"
+              aria-label="Previous item"
+            >
+              <ArrowRight className="h-3.5 w-3.5 rotate-180" />
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => step(1)}
             className="flex h-8 w-8 items-center justify-center rounded-full border border-paper/30 bg-forest/35 text-paper backdrop-blur-sm transition-colors hover:border-paper hover:bg-paper hover:text-forest"
-            aria-label="Next image"
+            aria-label="Next item"
           >
             <ArrowRight className="h-3.5 w-3.5" />
           </button>

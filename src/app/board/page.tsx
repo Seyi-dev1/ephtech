@@ -5,6 +5,7 @@ import { cloudinaryImage } from "@/lib/cloudinary";
 
 const boardProduct = cloudinaryImage("ephtech/assets/images/board-product");
 import { applications, sectors } from "@/lib/applications";
+import { assumptaCathedral, caseStudyHref } from "@/lib/case-studies";
 import { cloudinaryVideo } from "@/lib/cloudinary";
 import { faqs } from "@/lib/faqs";
 import { confirmedSpecs, formatSpec, pillars, product } from "@/lib/product";
@@ -63,22 +64,6 @@ const finishedCeilings: MediaCarouselItem[] = [
     image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142996/ephtech/media/finish-interiors/20.jpg",
     alt: "Ceiling with concealed LED lighting and a central pendant.",
     label: "LED cove ceiling",
-    kind: "Photo",
-  },
-];
-
-const assumptaCaseStudyMedia: MediaCarouselItem[] = [
-  {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143119/ephtech/videos/olavic-install-02-poster.jpg",
-    video: cloudinaryVideo("ephtech/videos/olavic/install-02"),
-    alt: "Ceiling installation in progress, with the metal frame and boards being fixed.",
-    label: "Ceiling installation",
-    kind: "Video",
-  },
-  {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142887/ephtech/media/case-studies/assumpta-cathedral/kitchen-during.jpg",
-    alt: "Kitchen during the fit-out, with marble walls, ceiling coves and open shelving in progress.",
-    label: "Kitchen fit-out",
     kind: "Photo",
   },
 ];
@@ -303,17 +288,21 @@ export default function BoardPage() {
         </div>
       </section>
 
-      {/* ---------------- case study ---------------- */}
+      {/* ---------------- featured project ---------------- */}
       <section id="case-study" className="section scroll-mt-24 border-t border-line">
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7" data-reveal>
-              <span className="eyebrow text-muted">Case study</span>
-              <h2 className="h2 mt-4">Assumpta Catholic Cathedral, Owerri.</h2>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="eyebrow text-muted">Featured project</span>
+                <span className="mono border border-line px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-muted">
+                  {assumptaCathedral.status}
+                </span>
+              </div>
+              <h2 className="h2 mt-4">{assumptaCathedral.title}.</h2>
             </div>
             <p className="body-lg lg:col-span-5" data-reveal>
-              A completed kitchen fit-out in Olavic for Assumpta Catholic Cathedral, in Owerri,
-              Imo State.
+              {assumptaCathedral.summary}
             </p>
           </div>
 
@@ -324,24 +313,22 @@ export default function BoardPage() {
                   controls
                   playsInline
                   preload="metadata"
-                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796142889/ephtech/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg"
+                  poster={assumptaCathedral.walkthrough.image}
                   className="h-full w-full object-cover"
-                  aria-label="Completed kitchen walkthrough"
+                  aria-label={assumptaCathedral.walkthrough.alt}
                 >
-                  <source
-                    src={cloudinaryVideo(
-                      "ephtech/videos/case-studies/assumpta-cathedral/kitchen-walkthrough",
-                    )}
-                    type="video/mp4"
-                  />
+                  <source src={assumptaCathedral.walkthrough.video} type="video/mp4" />
                 </video>
                 <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[9px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm">
-                  Walkthrough · 02:09
+                  Walkthrough
+                  {assumptaCathedral.walkthrough.duration
+                    ? ` · ${assumptaCathedral.walkthrough.duration}`
+                    : ""}
                 </span>
               </div>
               <figcaption className="mono mx-auto mt-3 flex max-w-[380px] items-center justify-between gap-4 text-[9px] tracking-[0.14em] uppercase text-muted lg:mr-0 lg:ml-auto">
-                <span>Kitchen walkthrough</span>
-                <span>Owerri</span>
+                <span>{assumptaCathedral.walkthrough.label}</span>
+                <span>{assumptaCathedral.location}</span>
               </figcaption>
             </figure>
 
@@ -352,14 +339,14 @@ export default function BoardPage() {
                     Client
                   </span>
                   <p className="mt-2 font-display text-2xl font-medium tracking-[-0.03em]">
-                    Assumpta Catholic Cathedral
+                    {assumptaCathedral.client}
                   </p>
                   <p className="mono mt-1 text-[10px] tracking-[0.12em] uppercase text-paper/50">
-                    Owerri, Imo State
+                    {assumptaCathedral.location}
                   </p>
                 </div>
                 <span className="mono shrink-0 border border-paper/20 px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-paper/60">
-                  Completed
+                  {assumptaCathedral.status}
                 </span>
               </div>
 
@@ -369,7 +356,7 @@ export default function BoardPage() {
                     Scope
                   </dt>
                   <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
-                    Kitchen walls and ceiling, cabinetry and sink area
+                    {assumptaCathedral.scope}
                   </dd>
                 </div>
                 <div>
@@ -377,26 +364,48 @@ export default function BoardPage() {
                     Product
                   </dt>
                   <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
-                    Olavic dry wall and ceiling system
+                    {assumptaCathedral.product}
                   </dd>
                 </div>
+                {assumptaCathedral.completed ? (
+                  <div>
+                    <dt className="mono text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                      Completed
+                    </dt>
+                    <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
+                      {assumptaCathedral.completed}
+                    </dd>
+                  </div>
+                ) : null}
+                {assumptaCathedral.duration ? (
+                  <div>
+                    <dt className="mono text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                      Programme
+                    </dt>
+                    <dd className="mt-1 text-[13px] leading-relaxed text-paper/75">
+                      {assumptaCathedral.duration}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
 
-              <blockquote className="mt-6 border-l-2 border-amber pl-4">
-                <p className="text-[14px] leading-relaxed text-paper/80">
-                  Olavic board was used for the kitchen walls and ceiling, and for the
-                  cabinets. The sink area brings the finishes together.
+              <div className="mt-5 border-t border-paper/15 pt-4">
+                <span className="mono text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                  Result
+                </span>
+                <p className="mt-2 text-[13px] leading-relaxed text-paper/75">
+                  {assumptaCathedral.result[0]}
                 </p>
-                <footer className="mono mt-2 text-[9px] tracking-[0.14em] uppercase text-paper/45">
-                  Project walkthrough
-                </footer>
-              </blockquote>
+              </div>
 
-              <p className="mt-5 text-[13px] leading-relaxed text-paper/60">
-                The completed space pairs the board with gold cabinetry, marble-look wall
-                finishes and linear LED lighting, with the sink area detailed as part of the
-                same scheme.
-              </p>
+              <div className="mt-5 border-t border-paper/15 pt-4">
+                <p className="text-[14px] leading-relaxed text-paper/80">
+                  {assumptaCathedral.walkthroughNote}
+                </p>
+                <p className="mono mt-2 text-[9px] tracking-[0.14em] uppercase text-paper/45">
+                  From the client walkthrough
+                </p>
+              </div>
 
               <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-8">
                 <QuoteButton className="btn btn-primary" message={WHATSAPP_MESSAGES.general}>
@@ -404,10 +413,10 @@ export default function BoardPage() {
                   <WhatsApp className="h-4 w-4" />
                 </QuoteButton>
                 <Link
-                  href="#walkthrough"
+                  href={caseStudyHref(assumptaCathedral)}
                   className="link-underline text-[14px] font-medium text-paper"
                 >
-                  See how it goes together
+                  Read the full case study
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -420,13 +429,13 @@ export default function BoardPage() {
                 During
               </span>
               <span className="mono text-[9px] tracking-[0.14em] uppercase text-muted">
-                On site · 0{assumptaCaseStudyMedia.length}
+                On site · 0{assumptaCathedral.during.length}
               </span>
             </div>
 
             <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start">
               <div className="flex flex-wrap justify-center gap-5 sm:justify-start lg:col-span-8">
-                {assumptaCaseStudyMedia.map((clip) => (
+                {assumptaCathedral.during.map((clip) => (
                   <figure key={clip.label} className="w-full max-w-[300px]">
                     <div className="relative aspect-[4/5] overflow-hidden border border-line bg-forest">
                       {clip.video ? (

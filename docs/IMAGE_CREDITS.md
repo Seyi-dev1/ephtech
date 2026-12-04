@@ -300,7 +300,17 @@ screenshots or supply originals if they should be included.
   copied from `~/Desktop/cathedral2.jpeg`.
 - Walkthrough poster: `public/media/case-studies/assumpta-cathedral/kitchen-walkthrough-poster.jpg`,
   extracted from `~/Desktop/casestudy-material.mp4`.
-- Usage: the `/board` case study and the `/services/interior-finishing` teaser.
+- Usage: the `/board` case study section, the `/services/interior-finishing`
+  teaser, and the full case study at `/projects/assumpta-cathedral-kitchen`.
 - These are the kitchen during and finished images from the same commission, not stock.
+
+## Teaching on site posters (client-supplied)
+
+- Poster frames extracted from the three `~/Desktop/students/` clips and uploaded
+  as `ephtech/videos/students/setting-out-poster`,
+  `ephtech/videos/students/reading-drawings-poster` and
+  `ephtech/videos/students/structure-walk-poster`.
+- Usage: the “Teaching on site” carousel on `/about`.
+- Student faces are identifiable; confirm consent before launch.
 
 

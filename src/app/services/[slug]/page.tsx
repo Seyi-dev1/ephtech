@@ -3,8 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { companyPrinciples, companyServices, getCompanyService } from "@/lib/company";
+import { caseStudyHref } from "@/lib/case-studies";
+import { getRecentWorkForService } from "@/lib/recent-work";
 import { WHATSAPP_MESSAGES } from "@/lib/whatsapp";
 import QuoteButton from "@/components/quote-button";
+import RecentWorkSection from "@/components/recent-work-section";
 import ServiceGalleryCarousel from "@/components/service-gallery-carousel";
 import { ArrowRight, ArrowUpRight, Check, WhatsApp } from "@/components/icons";
 
@@ -35,6 +38,7 @@ export default async function ServicePage({ params }: PageProps) {
 
   const serviceIndex = companyServices.findIndex((item) => item.slug === service.slug) + 1;
   const related = companyServices.filter((item) => item.slug !== service.slug).slice(0, 3);
+  const recentActivity = getRecentWorkForService(service.slug);
 
   return (
     <main id="main" className="bg-paper text-ink">
@@ -232,13 +236,23 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
+      {/* ---------------- recent activity ---------------- */}
+      {recentActivity.length > 0 ? (
+        <RecentWorkSection projects={recentActivity} />
+      ) : null}
+
       {/* ---------------- case study ---------------- */}
       {service.caseStudy ? (
         <section id="case-study" className="section scroll-mt-24 border-t border-line">
           <div className="shell">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
               <div className="lg:col-span-7" data-reveal>
-                <span className="eyebrow text-muted">Case study</span>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="eyebrow text-muted">Featured project</span>
+                  <span className="mono border border-line px-2 py-1 text-[9px] tracking-[0.14em] uppercase text-muted">
+                    {service.caseStudy.status}
+                  </span>
+                </div>
                 <h2 className="h2 mt-4">{service.caseStudy.title}</h2>
                 <p className="body-lg mt-5 max-w-xl">{service.caseStudy.summary}</p>
 
@@ -248,7 +262,7 @@ export default async function ServicePage({ params }: PageProps) {
                       Client
                     </dt>
                     <dd className="mt-2 text-[13px] leading-relaxed text-ink">
-                      Assumpta Catholic Cathedral
+                      {service.caseStudy.client}
                     </dd>
                   </div>
                   <div className="bg-paper p-4">
@@ -287,12 +301,12 @@ export default async function ServicePage({ params }: PageProps) {
                 </ul>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
-                  <Link href={service.caseStudy.href} className="btn btn-primary">
+                  <Link href={caseStudyHref(service.caseStudy)} className="btn btn-primary">
                     Read the full case study
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                   <QuoteButton className="link-underline text-[14px] font-medium">
-                    Discuss a kitchen fit-out
+                    Discuss a similar fit-out
                     <WhatsApp className="h-3.5 w-3.5" />
                   </QuoteButton>
                 </div>
@@ -304,18 +318,21 @@ export default async function ServicePage({ params }: PageProps) {
                     controls
                     playsInline
                     preload="metadata"
-                    poster={service.caseStudy.poster}
+                    poster={service.caseStudy.walkthrough.image}
                     className="h-full w-full object-cover"
-                    aria-label={service.caseStudy.alt}
+                    aria-label={service.caseStudy.walkthrough.alt}
                   >
-                    <source src={service.caseStudy.video} type="video/mp4" />
+                    <source src={service.caseStudy.walkthrough.video} type="video/mp4" />
                   </video>
                   <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[9px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm">
-                    Walkthrough · 02:09
+                    Walkthrough
+                    {service.caseStudy.walkthrough.duration
+                      ? ` · ${service.caseStudy.walkthrough.duration}`
+                      : ""}
                   </span>
                 </div>
                 <figcaption className="mono mx-auto mt-3 max-w-[360px] text-[9px] leading-relaxed tracking-[0.12em] uppercase text-muted lg:mr-0 lg:ml-auto">
-                  Completed kitchen walkthrough · Assumpta Catholic Cathedral
+                  {service.caseStudy.walkthrough.label} · {service.caseStudy.client}
                 </figcaption>
               </figure>
             </div>

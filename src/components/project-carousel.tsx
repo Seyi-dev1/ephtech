@@ -91,7 +91,7 @@ export default function ProjectCarousel({
         }
       }}
     >
-      <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
+      <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[4/3]">
         {items.map((item, index) => (
           <div
             key={`${item.src}-${index}`}

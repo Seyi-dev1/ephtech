@@ -1,5 +1,5 @@
 import type { ServiceGalleryItem } from "@/components/service-gallery-carousel";
-import { cloudinaryVideo } from "@/lib/cloudinary";
+import { cloudinaryImage, cloudinaryVideo } from "@/lib/cloudinary";
 
 export const selectedWork: ServiceGalleryItem[] = [
   {
@@ -113,21 +113,118 @@ export const selectedWork: ServiceGalleryItem[] = [
     note: "Completed work",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143065/ephtech/media/finish-interiors/video-04.jpg",
+    image: cloudinaryImage("ephtech/media/finish-interiors/video-04", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/finish-interiors/04"),
     alt: "Completed cathedral ceiling video.",
     note: "Completed work",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143070/ephtech/media/finish-interiors/video-06.jpg",
+    image: cloudinaryImage("ephtech/media/finish-interiors/video-06", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/finish-interiors/06"),
     alt: "Completed kitchen and ceiling video.",
     note: "Completed work",
   },
   {
-    image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796143105/ephtech/media/selected-work/video-01.jpg",
+    image: cloudinaryImage("ephtech/media/selected-work/video-01", "jpg", 600),
     video: cloudinaryVideo("ephtech/videos/selected-work/exterior"),
     alt: "Completed residential exterior video.",
+    note: "Completed work",
+  },
+];
+
+// Keep the homepage strip to finished, high-resolution work only.
+// Low-resolution phone shots, weak clips and partial installs stay in the full /projects archive.
+// Videos are spaced through the strip so stills and clips alternate.
+export const homeSelectedWork: ServiceGalleryItem[] = [
+  selectedWork[9], // white residential building
+  selectedWork[0], // finished living room
+  selectedWork[3], // staircase with panelled wall
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/hallway-interior"),
+    video: cloudinaryVideo("ephtech/videos/finishings/interior-walkthrough-nov-26"),
+    alt: "Walkthrough video of a completed interior hallway and stair area.",
+    note: "Completed work",
+  },
+  selectedWork[1], // completed office interior
+  selectedWork[16], // double-height reception hall
+  selectedWork[11], // beige building with arched windows
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/decorative-doorway"),
+    video: cloudinaryVideo("ephtech/videos/finishings/finishing-walkthrough-dec-1"),
+    alt: "Walkthrough video showing interior finishing work.",
+    note: "Completed work",
+  },
+  selectedWork[13], // two-storey building with columns
+  selectedWork[18], // two-storey house with balconies
+  {
+    image: cloudinaryImage("ephtech/assets/images/work-ceiling-detail"),
+    alt: "Completed ceiling and wall detail.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/brick-residence"),
+    video: cloudinaryVideo("ephtech/videos/finishings/interior-detail-dec-2"),
+    alt: "Video showing details of a completed building project.",
+    note: "Completed work",
+  },
+  selectedWork[2], // formal living room
+  selectedWork[19], // patterned courtyard
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/hallway-interior"),
+    alt: "Finished interior hallway with decorative wall panels and ceiling details.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/furnished-living-room"),
+    video: cloudinaryVideo("ephtech/videos/finishings/living-room-walkthrough-dec-2"),
+    alt: "Walkthrough video of a furnished living room and finished interior.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/staircase-balustrade"),
+    alt: "Interior staircase and upper floor with decorative metal balustrades.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/brick-residence"),
+    alt: "Completed residence with brick columns and a paved forecourt.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/brick-apartment"),
+    alt: "Completed multi-storey residence with brick facade detailing and paved forecourt.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/ornate-ceiling-detail"),
+    video: cloudinaryVideo("ephtech/videos/finishings/ornate-ceiling-detail"),
+    alt: "Walkthrough video of a recessed ceiling with gold trim and concealed spotlights.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/finished-corridor"),
+    alt: "Finished interior corridor with decorative wall panels and a reception counter.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/grand-staircase"),
+    alt: "Grand interior staircase with decorative metal railing and accent lighting.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/decorative-doorway"),
+    alt: "Decorative interior doorway with detailed trim and textured wall finishes.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/furnished-home-tour"),
+    video: cloudinaryVideo("ephtech/videos/finishings/furnished-home-tour"),
+    alt: "Walkthrough video of a furnished home, including a dining area, media wall and bedroom.",
+    note: "Completed work",
+  },
+  {
+    image: cloudinaryImage("ephtech/assets/images/finishings/furnished-living-room"),
+    alt: "Finished living room with decorative wall panels and furnished seating.",
     note: "Completed work",
   },
 ];
