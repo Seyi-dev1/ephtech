@@ -313,4 +313,34 @@ screenshots or supply originals if they should be included.
 - Usage: the “Teaching on site” carousel on `/about`.
 - Student faces are identifiable; confirm consent before launch.
 
+## Olavic ceilings in finished rooms (December 2026, client-supplied)
+
+- Source folder: `~/Desktop/finishings/` (WhatsApp images exported
+  2026-12-07).
+- Owner confirmation, 11 December 2026: these are **completed Ephtech
+  projects**, not stock or concept imagery.
+- Uploaded to Cloudinary under
+  `ephtech/assets/images/finishings/olavic-ceilings/`:
+
+| Source file | Cloudinary public ID | Size |
+|---|---|---|
+| `WhatsApp Image 2026-12-07 at 20.15.20.jpeg` | `office-open-plan` | 1080 × 699 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (1).jpeg` | `hotel-lobby-chandelier` | 1080 × 805 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (2).jpeg` | `living-room-media-wall` | 1080 × 705 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (3).jpeg` | `living-room-oval-cove` | 1080 × 1056 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (4).jpeg` | `hotel-atrium` | 1080 × 741 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (5).jpeg` | `living-room-stepped-led` | 1080 × 1066 |
+| `WhatsApp Image 2026-12-07 at 20.15.20 (6).jpeg` | `living-room-tray-cove` | 1080 × 1064 |
+
+- Usage:
+  - `/board` — “Ceilings in finished rooms” grid: all six room and hospitality
+    ceilings.
+  - `/services/interior-finishing` — examples gallery: `living-room-media-wall`,
+    `living-room-tray-cove` and `office-open-plan`.
+  - Homepage “Selected work” — `living-room-media-wall`.
+- All images are presented as **completed work**. WhatsApp compression limits
+  full-bleed use; request originals for hero-scale placements.
+- Confirm project permissions and client approval before public launch.
+
+
 

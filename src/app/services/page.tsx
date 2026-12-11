@@ -161,7 +161,7 @@ export default function ServicesPage() {
               <span className="eyebrow text-muted">What you can expect</span>
               <h2 className="h2 mt-4">One team. Clear scope. No hand-offs.</h2>
               <p className="body-lg mt-5">
-                The same company can carry the brief, the build, the finish and the supply — or
+                The same company can carry the brief, the build, the finish and the supply, or
                 step in for a single service.
               </p>
             </div>

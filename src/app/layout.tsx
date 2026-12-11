@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ephtech International: Design, Construction, Interiors & Materials",
     description:
-      "Design, construction, interiors, property and materials — one accountable team across Nigeria.",
+      "Design, construction, interiors, property and materials, with one accountable team across Nigeria.",
     type: "website",
     locale: "en_NG",
     siteName: "Ephtech International",

@@ -98,6 +98,22 @@ projects when the client supplies suitable horizontal footage.
   installed on a metal frame rather than timber. Treat the fire-retardant claim
   as the owner's description until test certification is supplied.
 
+## Olavic installation walkthrough — Engr. Ephraim Ibe (client-supplied)
+
+- Source: `~/Desktop/olavic/WhatsApp Video 2026-12-03 at 04.23.08.mp4`
+  (3:05, 576 × 1024 portrait, with audio).
+- Cloudinary: `ephtech/videos/olavic/installation-walkthrough`; published range
+  **0:05–0:40**.
+- Poster: `ephtech/assets/images/olavic/installation-walkthrough-poster`
+  (frame at 0:25).
+- Usage: the `/board` "The system, explained" walkthrough tabs, alongside the
+  5:01 product-owner walkthrough. Caption: "Installation · 00:35".
+- The CEO walks through an installation in progress, showing the board fixing,
+  jointing and ceiling detail. The camera stays on the ceiling for most of the
+  clip, so it is a narration walkthrough rather than a talking-head.
+- Confirm project permission before launch.
+
+
 ## Olavic installation media (client-supplied)
 
 - Source folder: `~/Desktop/olavic-board-installation/`.
@@ -212,3 +228,46 @@ projects when the client supplies suitable horizontal footage.
   `/services/design-and-building-projects`, as field notes for a new family
   home in progress. Clips play only on request.
 - Confirm project permissions before public launch.
+
+## NIOB Imo State Chapter technical workshop (December 2026, client-supplied)
+
+- Source folder: `~/Desktop/workshop/` (WhatsApp exports, 6–9 December 2026).
+- Event: Nigerian Institute of Building, Imo State Chapter two-day technical
+  workshop in Owerri. Ephtech introduced and demonstrated the Olavic board
+  system; Engr. Ephraim Ibe, CEO, spoke about its uses, and an award was
+  presented at the close.
+- Uploaded to Cloudinary and trimmed by URL range:
+  - `ephtech/videos/workshop/olavic-demonstration` —
+    `WhatsApp Video 2026-12-08 at 22.08.40.mp4` (1:20, 576 × 1024).
+    Published range 0:00–1:05: workshop banner, Olavic display and live
+    ceiling installation by the Ephtech crew.
+  - `ephtech/videos/workshop/ceo-olavic-talk` —
+    `WhatsApp Video 2026-12-09 at 08.20.31.mp4` (0:38, 368 × 640).
+    Published range 0:03–0:34: Engr. Ephraim Ibe speaking with the mic.
+  - `ephtech/videos/workshop/award-presentation` —
+    `WhatsApp Video 2026-12-08 at 22.08.18.mp4` (1:30, 576 × 1024).
+    Published range 0:20–1:00: the award handover. Caption stays generic until
+    the chapter confirms the exact citation and presenter.
+- Posters:
+  - `ephtech/assets/images/workshop/olavic-demonstration-poster`
+  - `ephtech/assets/images/workshop/ceo-olavic-talk-poster`
+  - `ephtech/assets/images/workshop/award-presentation-poster`
+- Usage:
+  - `/about` — “Industry workshop” carousel under “Teaching on site”:
+    the CEO talk and the award presentation.
+  - `/board` — “From the workshop” block under “Finished installations”:
+    the practical demonstration.
+- Held back:
+  - `WhatsApp Video 2026-12-06 at 11.03.16.mp4` and
+    `WhatsApp Video 2026-12-09 at 08.20.31 (1).mp4` are byte-identical (3:28,
+    mostly room and audience).
+  - `WhatsApp Video 2026-12-08 at 22.08.05.mp4` (audience/arrival) and
+    `WhatsApp Video 2026-12-08 at 22.13.57.mp4` /
+    `WhatsApp Video 2026-12-09 at 08.20.31 (2).mp4` (longer speech angles)
+    are alternates, not published.
+- `WhatsApp Video 2026-12-07 at 14.31.17.mp4` is **not workshop footage**; it is
+  a separate interior walkthrough and should be routed to the interior
+  finishing field notes if used.
+- Faces are identifiable and the event belongs to the Imo State Chapter.
+  Confirm permission with the chapter and attendees before launch.
+

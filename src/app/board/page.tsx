@@ -18,6 +18,9 @@ import MediaCarousel, { type MediaCarouselItem } from "@/components/media-carous
 import PageIntro from "@/components/page-intro";
 import QuoteButton from "@/components/quote-button";
 import SystemComponents from "@/components/system-components";
+import WalkthroughPlayer, {
+  type WalkthroughItem,
+} from "@/components/walkthrough-player";
 import { ArrowUpRight, Download, Plus, WhatsApp } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -68,6 +71,89 @@ const finishedCeilings: MediaCarouselItem[] = [
   },
 ];
 
+const finishedRooms = [
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/living-room-media-wall",
+      "jpg",
+      900,
+    ),
+    alt: "Completed living room with a layered cove ceiling, concealed lighting and a feature media wall.",
+    label: "Layered cove ceiling",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/living-room-tray-cove",
+      "jpg",
+      900,
+    ),
+    alt: "Completed living room with a rectangular tray ceiling, cove lighting and timber wall panels.",
+    label: "Tray cove ceiling",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/living-room-oval-cove",
+      "jpg",
+      900,
+    ),
+    alt: "Completed living room with a stepped ceiling, an oval cove and concealed LED lighting.",
+    label: "Oval cove ceiling",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/living-room-stepped-led",
+      "jpg",
+      900,
+    ),
+    alt: "Completed living room with a geometric stepped ceiling and linear LED lighting.",
+    label: "Stepped LED ceiling",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/hotel-lobby-chandelier",
+      "jpg",
+      900,
+    ),
+    alt: "Completed hotel lobby with a double-height ceiling, oval chandelier and concealed cove lighting.",
+    label: "Lobby ceiling",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/hotel-atrium",
+      "jpg",
+      900,
+    ),
+    alt: "Completed hotel atrium with a sculpted circular ceiling and a tiered chandelier.",
+    label: "Atrium ceiling",
+  },
+];
+
+const boardWalkthroughs: WalkthroughItem[] = [
+  {
+    image: cloudinaryImage("ephtech/videos/ephtech-board-owner-poster"),
+    video: cloudinaryVideo("ephtech/videos/ephtech-board-owner"),
+    alt: "Olavic product owner explaining the dry wall and ceiling system on site.",
+    label: "Product owner",
+    duration: "05:01",
+    kind: "Video",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/olavic/installation-walkthrough-poster",
+      "jpg",
+      700,
+    ),
+    video: cloudinaryVideo(
+      "ephtech/videos/olavic/installation-walkthrough",
+      "so_5,eo_40,q_auto,f_auto",
+    ),
+    alt: "Engr. Ephraim Ibe walking through an Olavic ceiling installation, showing the board fixing and jointing.",
+    label: "Installation",
+    duration: "00:35",
+    kind: "Video",
+  },
+];
+
 export default function BoardPage() {
   return (
     <main id="main" className="bg-paper text-ink">
@@ -96,8 +182,9 @@ export default function BoardPage() {
               <span className="eyebrow text-muted">The system, explained</span>
               <h2 className="h2 mt-5">See how it goes together.</h2>
               <p className="body-lg mt-6 max-w-xl">
-                A five minute walkthrough of Olavic on site: the metal frame, the board fixing,
-                the jointing and the finished ceiling.
+                Two walks through Olavic on site: the product owner explains the system, and
+                the CEO walks through an installation in progress, covering the board fixing, jointing
+                and ceiling detail.
               </p>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-muted">
                 The frame is metal, not timber. The boards are cut, fixed and jointed dry, then
@@ -118,29 +205,14 @@ export default function BoardPage() {
               </div>
             </div>
 
-            <figure className="order-1 lg:order-2 lg:col-span-5" data-reveal>
-              <div className="relative mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden border border-line bg-forest sm:max-w-[380px] lg:mr-0 lg:ml-auto">
-                <video controlsList="nodownload"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster="https://res.cloudinary.com/drikcqdzp/image/upload/v1796143111/ephtech/videos/ephtech-board-owner-poster.jpg"
-                  className="h-full w-full object-cover"
-                  aria-label="Olavic walkthrough"
-                >
-                  <source
-                    src={cloudinaryVideo("ephtech/videos/ephtech-board-owner")}
-                    type="video/mp4"
-                  />
-                </video>
-                <span className="mono pointer-events-none absolute top-3 left-3 bg-forest/70 px-2 py-1 text-[8px] tracking-[0.14em] whitespace-nowrap uppercase text-paper backdrop-blur-sm sm:text-[9px]">
-                  Walkthrough · 05:01
-                </span>
+            <div className="order-1 lg:order-2 lg:col-span-5" data-reveal>
+              <div className="mx-auto w-full max-w-[360px] lg:mr-0 lg:ml-auto">
+                <WalkthroughPlayer
+                  items={boardWalkthroughs}
+                  ariaLabel="Olavic system walkthroughs"
+                />
               </div>
-              <figcaption className="mono mx-auto mt-3 flex max-w-[340px] items-center gap-4 text-[9px] tracking-[0.14em] uppercase text-muted sm:max-w-[380px] lg:mr-0 lg:ml-auto">
-                <span>Suspended ceiling installation</span>
-              </figcaption>
-            </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -279,11 +351,94 @@ export default function BoardPage() {
             />
           </div>
 
+          <div className="mt-12 border-t border-line pt-6" data-reveal>
+            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <span className="mono text-[10px] tracking-[0.14em] uppercase text-muted">
+                  Ceilings in finished rooms
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-medium tracking-[-0.03em]">
+                  Olavic in use.
+                </h3>
+              </div>
+              <span className="mono text-[9px] tracking-[0.12em] uppercase text-muted">
+                {String(finishedRooms.length).padStart(2, "0")} installations
+              </span>
+            </div>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {finishedRooms.map((item) => (
+                <figure key={item.label}>
+                  <div className="relative aspect-[4/3] overflow-hidden border border-line bg-forest">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="photo-grade object-cover"
+                    />
+                  </div>
+                  <figcaption className="mono mt-2 flex items-center justify-between gap-3 text-[9px] tracking-[0.12em] uppercase text-muted">
+                    <span>{item.label}</span>
+                    <span className="text-muted/70">Photo</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-8 flex justify-end" data-reveal>
             <Link href="/projects" className="link-underline text-[14px] font-medium">
               See more completed work
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
+          </div>
+
+          <div className="mt-16 border-t border-line pt-10" data-reveal>
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+              <div className="lg:col-span-6">
+                <span className="eyebrow text-muted">From the workshop</span>
+                <h3 className="h2 mt-4">Demonstrated to the institute.</h3>
+                <p className="body-lg mt-5 max-w-lg">
+                  At the Nigerian Institute of Building, Imo State Chapter technical workshop
+                  in Owerri, the Ephtech team installed the Olavic system in front of the
+                  room: the frame, the board and the ceiling build.
+                </p>
+                <p className="mono mt-6 text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
+                  Practical demonstration · NIOB Imo State Chapter
+                </p>
+              </div>
+
+              <figure className="mx-auto w-full max-w-[320px] lg:col-span-5 lg:col-start-8">
+                <div className="relative aspect-[9/16] overflow-hidden border border-line bg-forest">
+                  <video
+                    controlsList="nodownload"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={cloudinaryImage(
+                      "ephtech/assets/images/workshop/olavic-demonstration-poster",
+                      "jpg",
+                      700,
+                    )}
+                    className="h-full w-full object-cover"
+                    aria-label="Ephtech team demonstrating the Olavic ceiling system at the NIOB Imo State Chapter technical workshop."
+                  >
+                    <source
+                      src={cloudinaryVideo(
+                        "ephtech/videos/workshop/olavic-demonstration",
+                        "so_0,eo_65,q_auto,f_auto",
+                      )}
+                      type="video/mp4"
+                    />
+                  </video>
+                </div>
+                <figcaption className="mono mt-2 flex items-center justify-between gap-3 text-[9px] tracking-[0.12em] uppercase text-muted">
+                  <span>Practical demonstration</span>
+                  <span className="text-muted/70">Video</span>
+                </figcaption>
+              </figure>
+            </div>
           </div>
         </div>
       </section>

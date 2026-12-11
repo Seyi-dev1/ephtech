@@ -58,6 +58,7 @@ Status values:
 | Client logos / testimonials | None | Not published | Only when real |
 | Rescue of a poorly constructed building at Obike Ngor Okpuala, Imo State | Owner brief + site footage, 4 Dec 2026 | Verified | Recent activity on `/services/design-and-building-projects` |
 | New family home for the Obikaonu family at Crown Prince Estate, Orji, Imo State | Owner brief + site footage, 4 Dec 2026 | Verified | Recent activity on `/services/design-and-building-projects` |
+| Award presentation at the NIOB Imo State Chapter technical workshop | Owner-supplied footage, 8 Dec 2026 | Indicative — exact award name and presenter to be confirmed | `/about` industry workshop |
 
 ## Before launch
 

@@ -40,7 +40,7 @@ export default function HeroBoard() {
           </filter>
         </defs>
 
-        {/* soft ground shadow — the board hangs above it */}
+        {/* soft ground shadow: the board hangs above it */}
         <g data-board-shadow>
           <ellipse cx="340" cy="488" rx="234" ry="28" fill="#12201a" opacity="0.17" filter="url(#hbBlur)" />
           <ellipse cx="340" cy="478" rx="170" ry="15" fill="#12201a" opacity="0.15" filter="url(#hbBlur)" />

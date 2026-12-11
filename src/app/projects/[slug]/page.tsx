@@ -21,11 +21,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!study) return {};
 
   return {
-    title: `${study.title} — Case study`,
+    title: `${study.title}: Case study`,
     description: study.summary,
     alternates: { canonical: caseStudyHref(study) },
     openGraph: {
-      title: `${study.title} — Case study`,
+      title: `${study.title}: Case study`,
       description: study.summary,
       images: [{ url: study.walkthrough.image, alt: study.walkthrough.alt }],
     },

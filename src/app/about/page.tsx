@@ -160,6 +160,37 @@ const teachingOnSite: MediaCarouselItem[] = [
   },
 ];
 
+const workshopClips: MediaCarouselItem[] = [
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/workshop/ceo-olavic-talk-poster",
+      "jpg",
+      700,
+    ),
+    video: cloudinaryVideo(
+      "ephtech/videos/workshop/ceo-olavic-talk",
+      "so_3,eo_34,q_auto,f_auto",
+    ),
+    alt: "Engr. Ephraim Ibe, CEO of Ephtech International, speaking at the NIOB Imo State Chapter technical workshop.",
+    label: "The Olavic system",
+    kind: "Video",
+  },
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/workshop/award-presentation-poster",
+      "jpg",
+      700,
+    ),
+    video: cloudinaryVideo(
+      "ephtech/videos/workshop/award-presentation",
+      "so_20,eo_60,q_auto,f_auto",
+    ),
+    alt: "Award presentation at the NIOB Imo State Chapter technical workshop.",
+    label: "Award presentation",
+    kind: "Video",
+  },
+];
+
 export default function AboutPage() {
   return (
     <main id="main" className="bg-paper text-ink">
@@ -269,8 +300,8 @@ export default function AboutPage() {
               <h2 className="h2 mt-4">The standard is passed on.</h2>
             </div>
             <p className="body-lg lg:col-span-5" data-reveal>
-              Engr. Ephraim, chairman of Ephtech International, takes students through the
-              drawings and the structure on site — the same standard the company builds to.
+              Engr. Ephraim Ibe, CEO of Ephtech International, takes students through the
+              drawings and the structure on site. It is the same standard the company builds to.
             </p>
           </div>
         </div>
@@ -289,6 +320,40 @@ export default function AboutPage() {
         <div className="shell mt-4">
           <p className="mono text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
             Field footage from a site visit with Engr. Ephraim and students.
+          </p>
+        </div>
+
+        <div className="shell mt-16 border-t border-line pt-10" data-reveal>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <span className="eyebrow text-muted">Industry workshop</span>
+              <h3 className="h2 mt-4">
+                Ephtech International at the Nigerian Institute of Building workshop.
+              </h3>
+            </div>
+            <p className="body-lg lg:col-span-5">
+              Engr. Ephraim Ibe introduced the Olavic board system and took the room through
+              its uses at the Nigerian Institute of Building, Imo State Chapter technical
+              workshop in Owerri. The workshop closed with an award presentation.
+            </p>
+          </div>
+        </div>
+
+        <div className="shell mt-10" data-reveal>
+          <MediaCarousel
+            items={workshopClips}
+            ariaLabel="Ephtech at the NIOB Imo State Chapter technical workshop"
+            countLabel="Workshop"
+            aspect="9/16"
+            showKind
+            cardWidth="w-[86%] sm:w-[52%] lg:w-[33%]"
+          />
+        </div>
+
+        <div className="shell mt-4">
+          <p className="mono text-[9px] leading-relaxed tracking-[0.14em] uppercase text-muted">
+            Workshop footage supplied by Ephtech. Award caption is generic pending the
+            chapter&apos;s exact citation.
           </p>
         </div>
       </section>

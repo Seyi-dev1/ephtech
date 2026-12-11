@@ -238,6 +238,33 @@ export const companyServices: CompanyService[] = [
     imageNote: "Completed work",
     gallery: [
       {
+        image: cloudinaryImage(
+          "ephtech/assets/images/finishings/olavic-ceilings/living-room-media-wall",
+          "jpg",
+          900,
+        ),
+        alt: "Completed living room with a layered cove ceiling, concealed lighting and a feature media wall.",
+        note: "Completed work",
+      },
+      {
+        image: cloudinaryImage(
+          "ephtech/assets/images/finishings/olavic-ceilings/living-room-tray-cove",
+          "jpg",
+          900,
+        ),
+        alt: "Completed living room with a rectangular tray ceiling, cove lighting and timber wall panels.",
+        note: "Completed work",
+      },
+      {
+        image: cloudinaryImage(
+          "ephtech/assets/images/finishings/olavic-ceilings/office-open-plan",
+          "jpg",
+          900,
+        ),
+        alt: "Completed open-plan office with a layered cove ceiling, slatted timber and pendant lighting.",
+        note: "Completed work",
+      },
+      {
         image: "https://res.cloudinary.com/drikcqdzp/image/upload/v1796142955/ephtech/media/finish-interiors/01.jpg",
         alt: "Suspended ceiling with a concealed blue light cove.",
         note: "Completed work",
@@ -611,7 +638,7 @@ export const companyServices: CompanyService[] = [
     slug: "building-materials-supply",
     title: "Supply & Installation of Building Materials",
     summary:
-      "Boards, ceiling systems, grids, channels and accessories supplied as one package — with installation support when needed.",
+      "Boards, ceiling systems, grids, channels and accessories supplied as one package, with installation support when needed.",
     cardSummary: "Boards, grids and system components delivered as one package.",
     description:
       "We supply modern building materials and the system components that go with them, so nothing is missing on site. Materials can be delivered from the branch closest to the project, with technical support and installation teams available where the scope requires it.",
@@ -835,7 +862,7 @@ export const companyStats = {
 export const companyPrinciples = [
   {
     title: "One accountable team",
-    body: "The same company can carry the brief, the build, the finish and the supply — or step in for a single service.",
+    body: "The same company can carry the brief, the build, the finish and the supply, or step in for a single service.",
   },
   {
     title: "Scope agreed first",

@@ -138,6 +138,15 @@ export const selectedWork: ServiceGalleryItem[] = [
 export const homeSelectedWork: ServiceGalleryItem[] = [
   selectedWork[9], // white residential building
   selectedWork[0], // finished living room
+  {
+    image: cloudinaryImage(
+      "ephtech/assets/images/finishings/olavic-ceilings/living-room-media-wall",
+      "jpg",
+      900,
+    ),
+    alt: "Completed living room with a layered cove ceiling, concealed lighting and a feature media wall.",
+    note: "Completed work",
+  },
   selectedWork[3], // staircase with panelled wall
   {
     image: cloudinaryImage("ephtech/assets/images/finishings/hallway-interior"),
